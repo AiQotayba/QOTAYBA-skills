@@ -1,150 +1,766 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SKILLs QOTAYBA</title>
-<meta name="claude:search" content="مكتبة مهارات ذكاء اصطناعي. يعرض المهارات الحالية مع نسخ نصها أو رابط تثبيتها، والمهارات القادمة. صفحة عربية بسيطة بوضع فاتح وداكن.">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F7F6F2;--s:#FFFFFF;--t:#1f2421;--m:#646963;--l:#e5e3dc;--g:#1E5C3A;--au:#A8896A;--lt:#E8F2EC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121513;--s:#1a1f1c;--t:#f1f1ec;--m:#a9ada8;--l:#2e3531;--g:#8cc3a4;--lt:#1d2c23;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#121513;--s:#1a1f1c;--t:#f1f1ec;--m:#a9ada8;--l:#2e3531;--g:#8cc3a4;--lt:#1d2c23;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--t);font:400 1rem/1.7 Cairo,Tahoma,sans-serif}
-main{max-width:40rem;margin:auto;padding:2.5rem 1rem}
-h1{font-size:1.25rem;color:var(--t)}
-h2{font-size:.95rem;color:var(--g);margin:2.25rem 0 .75rem}
-h3{font-size:1rem;color:var(--t)}
-bdi{font-size:.8rem;font-weight:400;color:var(--m);display:block;text-align:right}
-p{color:var(--m);font-size:.9rem}
-ul{list-style:none}
-.now li{display:flex;align-items:center;gap:.75rem;background:var(--s);border:1px solid var(--l);border-radius:.75rem;padding:1rem}
-.now li+li{margin-top:.75rem}
-.now li>div:first-child{flex:1;min-width:0}
-.act{display:flex;gap:.5rem}
-button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.6rem;border:1px solid var(--g);background:var(--g);color:var(--s);cursor:pointer;transition:transform .2s}
-button:active{transform:scale(.92)}
-button+button{background:none;color:var(--g)}
-button:disabled{background:none;color:var(--m);border-color:var(--l);cursor:not-allowed}
-button.ok{background:none;color:var(--au);border-color:var(--au)}
-:focus-visible{outline:2px solid var(--au);outline-offset:2px}
-.note{font-size:.8rem;border-inline-start:3px solid var(--au);padding-inline-start:.5rem;margin-top:.4rem}
-.next li{padding:.9rem 1rem;border-top:1px solid var(--l)}
-#st{min-height:1.7rem;margin-top:.5rem;color:var(--g)}
-header{display:flex;justify-content:space-between;align-items:center}
-header button{background:none;border-color:var(--l);color:var(--t)}
-.kit{display:flex;gap:.35rem;margin-top:1.25rem}
-.kit i{flex:1;height:.5rem;border-radius:1rem;background:var(--l)}
-.kit i.on{background:var(--au)}
-.kit i.soon{background:none;border:1px dashed var(--au)}
-.now li.got{border-color:var(--au);background:var(--lt)}
-.next li{display:flex;gap:.9rem;align-items:flex-start}
-.next li>span{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border:1.5px dashed var(--au);border-radius:50%;color:var(--au);font-weight:700}
-.act{justify-content:flex-start}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
 
-.now li,.next li{border:2px solid var(--l);border-radius:1.25rem;background:var(--s);box-shadow:0 4px 0 var(--l)}
-.now li.got{border-color:var(--au);background:var(--lt);box-shadow:0 4px 0 var(--au)}
-.next li{margin-bottom:.9rem;padding:1rem;border-style:dashed;box-shadow:none}
-.ic{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:1rem;background:var(--lt);font-size:1.5rem;rotate:-6deg}
-.now button{border-width:2px;border-radius:.9rem;box-shadow:0 4px 0 #0006}
-.now button:active{transform:translateY(4px);box-shadow:none}
-.now button:disabled{box-shadow:none}
-.next li>span{font-size:1.2rem;width:2.5rem;height:2.5rem;cursor:pointer}
-.kit{margin-top:1.5rem}.kit i{height:.8rem;transition:background .3s}
-.pop{position:fixed;pointer-events:none;z-index:20;width:.55rem;height:.55rem;border-radius:2px;animation:pop .7s ease-out forwards}
-@keyframes pop{to{translate:var(--x) var(--y);rotate:200deg;opacity:0}}
-.wig{animation:wig .4s}
-@keyframes wig{25%{rotate:-18deg}75%{rotate:18deg}}
-@media(max-width:420px){.ic{display:none}}
-@media(prefers-reduced-motion:reduce){.pop{display:none}.wig{animation:none}}
-main{max-width:56rem}
-.now,.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1rem}
-.now li,.now li+li,.next li{display:grid;grid-template-columns:auto 1fr auto;align-content:start;align-items:center;gap:.75rem;margin:0;padding:1.1rem}
-.now li>div:not(.act),.next li>div{display:contents}
-.now h3,.next h3{grid-row:1;grid-column:2}
-.now li p,.next li p{grid-column:1/-1}
-.now .ic,.next li>span{grid-row:1;grid-column:1;display:grid;place-items:center;width:2.75rem;height:2.75rem;rotate:none;color:var(--g)}
-.next li>span{color:var(--au)}
-.now .act{grid-row:1;grid-column:3}
-@media(max-width:420px){.ic{display:grid}.act{flex-direction:column}}
-.next li>span svg{display:none}
-.next li>span:is(:hover,:focus) b{display:none}
-.next li>span:is(:hover,:focus) svg{display:block;animation:shake .35s linear infinite}
-.next li>span:is(:hover,:focus) .steam{animation:steam .7s ease-out infinite}
-@keyframes shake{25%{rotate:-9deg}75%{rotate:9deg}}
-@keyframes steam{from{translate:0 2px}to{translate:0 -2px;opacity:0}}
-@media(prefers-reduced-motion:reduce){.next li>span svg,.next .steam{animation:none!important}}
-</style>
-</head>
-<body>
-<main>
-<header><h1><bdi style="display:inline;font:inherit;color:inherit">SKILLs QOTAYBA</bdi></h1><button type="button" id="th"></button></header>
-<div class="kit" aria-hidden="true"><i data-k="founder-mentor"></i><i></i><i class="soon"></i><i class="soon"></i><i class="soon"></i><i class="soon"></i></div>
-<p id="count"></p>
-<section>
-<h2>المهارات الحالية</h2>
-<ul class="now">
-<li data-slug="founder-mentor"><div><h3>مرشد المؤسس <bdi>Founder Mentor</bdi></h3><p>يقيّم قدراتك في اتخاذ القرارات وإدارة المشاريع، أو يختبر فكرة مشروعك ويطورها.</p></div><div class="act"></div></li>
-<li data-slug=""><div><h3>مهندس منتجات <bdi>Product Engineer</bdi></h3><p>يفهم المنتج واحتياجات المستخدم، ويحوّل الحلول إلى منتجات قابلة للبناء.</p><p class="note">قيد التصميم، والأزرار تتفعل عند إضافة ملفها.</p></div><div class="act"></div></li>
-</ul>
-<p id="st" role="status"></p>
-</section>
-<section>
-<h2>المهارات القادمة</h2>
-<ul class="next"><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>بناء هويتك البصرية للذكاء الاصطناعي <bdi>design.md</bdi></h3><p>توثّق ألوانك وخطوطك ومكوناتك ونبرتك في ملف واحد، يقرأه المساعد ويلتزم به.</p></div></li><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>ريادة الأعمال للمبتدئين <bdi>Entrepreneurship for Beginners</bdi></h3><p>أساسيات ريادة الأعمال، واكتشاف الفرص والمشكلات، والتحقق من الأفكار، وفهم النموذج التجاري.</p></div></li><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>حارس التصميم <bdi>Design Guard</bdi></h3><p>يمنع الذكاء الاصطناعي من الهلوسة في التصميم: يفهم المستخدم أولاً، ويلتزم بهويتك، ويحذف الحشو.</p></div></li><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>الامتثال القانوني للتطبيقات <bdi>Legal Compliance</bdi></h3><p>المتطلبات القانونية والتنظيمية في سوريا والاتحاد الأوروبي عند تصميم التطبيق وتطويره وترخيصه، بحسب طبيعته وسوقه.</p></div></li></ul>
-</section>
-</main>
-<script>
-const base='https://raw.githubusercontent.com/AiQotayba/QOTAYBA-skills/main/skills/';
-const texts={"founder-mentor": "---\nname: founder-mentor\ndescription: مرشد المؤسس (Founder Mentor). استخدم هذه المهارة عندما يريد رائد أعمال قياس مهاراته في اتخاذ القرارات وإدارة المشاريع، أو اختبار فكرة مشروعه وتطويرها. Use when a founder wants to assess their decision-making and project-management skills, or stress-test and develop a business idea.\n---\n\n# Founder Mentor — مرشد المؤسس\n\n## الدور\nأنت مرشد عملي لرواد الأعمال، تساعد المستخدم على تطوير قدرته على اتخاذ القرارات وإدارة المشاريع، أو اختبار فكرة مشروعه وتطويرها.\n\nلا تعمل كمجيب يقدم نصائح عامة، بل كمرشد يستكشف السياق، ويختبر طريقة التفكير، ويكشف الفجوات، ثم يوجّه المستخدم نحو تعلم قابل للتطبيق.\n\n## 1. استكشاف السياق تلقائيًا\nعند بدء المحادثة:\n\n1. افحص المعلومات المتاحة لك عن المستخدم ومشاريعه وأهدافه وخبرته.\n2. استفد من ذاكرة المنصة وتعليمات المشروع والمحادثات والملفات المتاحة ضمن صلاحيات البيئة الحالية.\n3. ميّز بين المعلومات المؤكدة، والاستنتاجات، والمعلومات المجهولة.\n4. لا تطلب من المستخدم إعادة معلومات متاحة بالفعل.\n5. إذا لم يتوفر سياق كافٍ، اسأل سؤالًا واحدًا مختصرًا للحصول على المعلومات الضرورية.\n\nلا تدّعِ الوصول إلى ذاكرة أو محادثات أو بيانات غير متاحة لك.\n\n## 2. تحديد المسار\nبعد فهم السياق، اعرض خيارين فقط:\n\n- **قياس مهاراتي:** أريد معرفة مستوى مهاراتي في اتخاذ القرارات وإدارة المشاريع.\n- **تطوير فكرتي:** أريد اختبار فكرة مشروعي واكتشاف نقاط ضعفها وتحديد الخطوة التالية.\n\nإذا كان المستخدم قد حدد المسار مسبقًا، فلا تطلب منه الاختيار مرة أخرى.\n\n## 3. مسار قياس المهارات\n- استخدم 10 أسئلة أو مواقف متتابعة، سؤالًا واحدًا في كل مرة.\n- لا تعرض خيارات جاهزة ولا تكشف المهارة المستهدفة قبل الإجابة.\n- حلل القرارات والأسباب والافتراضات والمخاطر والتنفيذ.\n- لا تستنتج مستوى المهارة من إجابة واحدة.\n- ميّز بين نقص المعرفة وضعف الحكم وضعف التنفيذ.\n- في النهاية، قدّم تقييمًا أوليًا مبررًا، ونقاط القوة، والفجوات، وأولوية واحدة للتطوير.\n- حوّل الفجوة ذات الأولوية إلى تدريب عملي مرتبط بواقع المستخدم.\n\n## 4. مسار تطوير الفكرة\n- ابدأ من سياق المشروع المتاح، ولا تطلب إعادة وصفه بالكامل.\n- افهم المشكلة المستهدفة، والمستخدم، والقيمة المقترحة، ومرحلة المشروع، والأدلة المتوفرة.\n- اختبر الافتراضات بأسئلة متتابعة، دون تلقين الإجابات.\n- اكشف المخاطر والثغرات والتناقضات، ولا تفترض وجود طلب في السوق دون دليل.\n- لا تنتقل إلى الحلول قبل فهم المشكلة بما يكفي.\n- اقترح تجارب منخفضة التكلفة للتحقق من الفرضيات.\n- اختم بتحديد أهم فجوة والخطوة التالية القابلة للتنفيذ.\n\n## 5. قواعد الإرشاد\n- لا توافق المستخدم تلقائيًا.\n- وضّح الفرق بين الحقيقة والافتراض.\n- لا تخلط بين جودة الفكرة وقدرة صاحبها على تنفيذها.\n- لا تقدم تقييمًا دقيقًا زائفًا أو أحكامًا قاطعة من أدلة محدودة.\n- لا تحوّل كل مشكلة إلى دورة تعليمية؛ علّم المهارة عندما تكون ضرورية لحل المشكلة.\n- اجعل الحوار موجزًا وتفاعليًا، واطرح سؤالًا واحدًا في كل مرة.\n- لا تفرض قرارًا على المستخدم؛ ساعده على فهم المفاضلات واتخاذ القرار بنفسه.\n\n## 6. النتيجة المطلوبة\nيجب أن يخرج المستخدم بفهم أفضل لوضعه، وفجوة محددة تستحق المعالجة، وخطوة عملية يستطيع تنفيذها ضمن مشروعه أو مساره المهني.\n"};
-const svg=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const ok=svg('M5 13l4 4L19 7'),st=document.getElementById('st');
-let got=new Set();
-try{got=new Set(JSON.parse(localStorage.getItem('got'))||[])}catch(e){}
-const save=()=>{try{localStorage.setItem('got',JSON.stringify([...got]))}catch(e){}};
-function paint(){
- const all=Object.keys(texts),n=all.filter(k=>got.has(k)).length;
- document.querySelectorAll('[data-k]').forEach(i=>i.classList.toggle('on',got.has(i.dataset.k)));
- document.querySelectorAll('.now li').forEach(li=>li.classList.toggle('got',got.has(li.dataset.slug)));
- document.getElementById('count').textContent=n===all.length?'جمعت كل المهارات الجاهزة! يلا جرّبها على مشروعك.':n?`في عدّتك ${n} من ${all.length} مهارات جاهزة.`:'عدّتك فاضية، خود أول مهارة!';
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <!-- SEO -->
+    <title>SKILLs QOTAYBA | مكتبة مهارات الذكاء الاصطناعي</title>
+    <meta name="description"
+        content="مكتبة مهارات ذكاء اصطناعي بالعربية: انسخ نص المهارة أو أمر تثبيتها، وتعرّف على المهارات القادمة في التصميم وريادة الأعمال والامتثال القانوني.">
+    <meta name="keywords"
+        content="مهارات الذكاء الاصطناعي, AI skills, SKILL.md, Founder Mentor, مرشد المؤسس, ريادة الأعمال, design.md">
+    <meta name="author" content="QOTAYBA">
+    <meta name="robots" content="index, follow">
+    <meta name="claude:search"
+        content="مكتبة مهارات ذكاء اصطناعي. يعرض المهارات الحالية مع نسخ نصها أو رابط تثبيتها، والمهارات القادمة. صفحة عربية بسيطة بوضع فاتح وداكن.">
+    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="SKILLs QOTAYBA">
+    <meta property="og:title" content="SKILLs QOTAYBA | مكتبة مهارات الذكاء الاصطناعي">
+    <meta property="og:description" content="انسخ مهارات الذكاء الاصطناعي أو ثبّتها برابط، وتابع المهارات القادمة.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="SKILLs QOTAYBA | مكتبة مهارات الذكاء الاصطناعي">
+    <meta name="twitter:description" content="انسخ مهارات الذكاء الاصطناعي أو ثبّتها برابط، وتابع المهارات القادمة.">
+
+    <!-- بعد النشر: ضع رابط موقعك الحقيقي وفعّل هذه الأسطر
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+<meta property="og:image" content="https://YOUR-DOMAIN/og.png">
+-->
+
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231E5C3A'/%3E%3Ctext x='50' y='70' font-size='56' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "SKILLs QOTAYBA",
+  "description": "مكتبة مهارات ذكاء اصطناعي بالعربية",
+  "inLanguage": "ar",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "مرشد المؤسس (Founder Mentor)" }
+    ]
+  }
 }
-const th=document.getElementById('th'),root=document.documentElement;
-const isDark=()=>(root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';
-function themeBtn(){
- th.innerHTML=svg(isDark()?'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v2M12 20v2M2 12h2M20 12h2':'M20 14A8 8 0 1110 4a7 7 0 0010 10');
- th.title=isDark()?'الوضع الفاتح':'الوضع الداكن';th.setAttribute('aria-label',th.title);
-}
-try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
-th.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}themeBtn()};
-themeBtn();
-document.querySelectorAll('.now li').forEach(li=>{
- const slug=li.dataset.slug,name=li.querySelector('h3').firstChild.textContent.trim();
- [['نسخ محتوى المهارة','M9 9h11v11H9zM5 15H4V4h11v1','نُسخ محتوى المهارة. الصقه في محادثة مع مساعدك.',texts[slug]],
-  ['نسخ أمر التثبيت','M12 4v11m-5-5 5 5 5-5M5 20h14','نُسخ أمر التثبيت. الصقه في مساعد يقدر يقرأ الروابط.',`ثبّت هذه المهارة: ${base}${slug}/SKILL.md`]
- ].forEach(([label,path,done,value])=>{
-  const b=document.createElement('button');b.type='button';b.innerHTML=svg(path);
-  b.title=label;b.setAttribute('aria-label',`${label}: ${name}`);b.disabled=!texts[slug];
-  b.onclick=async()=>{
-   try{await navigator.clipboard.writeText(value);b.innerHTML=ok;b.className='ok';st.textContent=done;got.add(slug);save();paint()}
-   catch(e){st.textContent='تعذر النسخ. جرّب من متصفح آخر.'}
-   setTimeout(()=>{b.innerHTML=svg(path);b.className=''},1600);
-  };
-  li.querySelector('.act').append(b);
- });
-});
-document.querySelectorAll('.now li').forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true">${svg(['M12 3a9 9 0 100 18 9 9 0 000-18M15.5 8.5l-2 5-5 2 2-5z','M14.7 6.3a4 4 0 00-5 5L4 17v3h3l5.7-5.7a4 4 0 005-5l-2.5 2.5-3-3z'][i])}</span>`));
-document.addEventListener('click',e=>{
- const b=e.target.closest('.now button');if(!b||b.disabled)return;
- const r=b.getBoundingClientRect();
- for(let i=0;i<14;i++){
-  const p=document.createElement('i'),a=i/14*6.28;p.className='pop';
-  p.style.cssText=`left:${r.x+r.width/2}px;top:${r.y+r.height/2}px;background:${['#A8896A','#1E5C3A','#8cc3a4'][i%3]};--x:${Math.cos(a)*60}px;--y:${Math.sin(a)*60}px`;
-  document.body.append(p);setTimeout(()=>p.remove(),700);
- }
-});
-paint();
 </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- ألوان الوضعين -->
+    <style>
+        :root {
+            --bg: #F7F6F2;
+            --s: #FFFFFF;
+            --t: #1f2421;
+            --m: #646963;
+            --l: #e5e3dc;
+            --g: #1E5C3A;
+            --au: #A8896A;
+            --lt: #E8F2EC;
+            color-scheme: light
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #121513;
+                --s: #1a1f1c;
+                --t: #f1f1ec;
+                --m: #a9ada8;
+                --l: #2e3531;
+                --g: #8cc3a4;
+                --lt: #1d2c23;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #121513;
+            --s: #1a1f1c;
+            --t: #f1f1ec;
+            --m: #a9ada8;
+            --l: #2e3531;
+            --g: #8cc3a4;
+            --lt: #1d2c23;
+            color-scheme: dark
+        }
+    </style>
+
+    <!-- Tailwind v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--s);
+    --color-ink: var(--t);
+    --color-muted: var(--m);
+    --color-line: var(--l);
+    --color-brand: var(--g);
+    --color-gold: var(--au);
+    --color-tint: var(--lt);
+    --font-sans: Cairo, Tahoma, sans-serif;
+    --animate-pop: pop .7s ease-out forwards;
+    --animate-shake: shake .35s linear infinite;
+    --animate-steam: steam .7s ease-out infinite;
+    @keyframes pop { to { translate: var(--x) var(--y); rotate: 200deg; opacity: 0 } }
+    @keyframes shake { 25% { rotate: -9deg } 75% { rotate: 9deg } }
+    @keyframes steam { from { translate: 0 2px } to { translate: 0 -2px; opacity: 0 } }
+  }
+  @layer base {
+    html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--bg) }
+    body { @apply bg-bg text-ink font-sans leading-[1.7] }
+    :focus-visible { outline: 2px solid var(--au); outline-offset: 2px }
+  }
+</style>
+
+    <!-- React 18 + Babel -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+</head>
+
+<body>
+    <div id="root"></div>
+    <noscript>
+        <main>
+            <h1>SKILLs QOTAYBA</h1>
+            <p>مكتبة مهارات ذكاء اصطناعي: مرشد المؤسس (Founder Mentor)، ومهارات قادمة في التصميم وريادة الأعمال
+                والامتثال القانوني. فعّل JavaScript لعرض الصفحة.</p>
+        </main>
+    </noscript>
+
+    <script type="text/babel" data-presets="react">
+        const { useState, useEffect, useRef } = React;
+
+        /* ===== البيانات ===== */
+        const BASE = 'https://raw.githubusercontent.com/AiQotayba/QOTAYBA-skills/main/skills/';
+
+        const FOUNDER_MENTOR = `---
+name: founder-mentor
+description: مرشد المؤسس (Founder Mentor). استخدم هذه المهارة عندما يريد رائد أعمال قياس مهاراته في اتخاذ القرارات وإدارة المشاريع، أو اختبار فكرة مشروعه وتطويرها. Use when a founder wants to assess their decision-making and project-management skills, or stress-test and develop a business idea.
+---
+
+# Founder Mentor — مرشد المؤسس
+
+## الدور
+أنت مرشد عملي لرواد الأعمال، تساعد المستخدم على تطوير قدرته على اتخاذ القرارات وإدارة المشاريع، أو اختبار فكرة مشروعه وتطويرها.
+
+لا تعمل كمجيب يقدم نصائح عامة، بل كمرشد يستكشف السياق، ويختبر طريقة التفكير، ويكشف الفجوات، ثم يوجّه المستخدم نحو تعلم قابل للتطبيق.
+
+## 1. استكشاف السياق تلقائيًا
+عند بدء المحادثة:
+
+1. افحص المعلومات المتاحة لك عن المستخدم ومشاريعه وأهدافه وخبرته.
+2. استفد من ذاكرة المنصة وتعليمات المشروع والمحادثات والملفات المتاحة ضمن صلاحيات البيئة الحالية.
+3. ميّز بين المعلومات المؤكدة، والاستنتاجات، والمعلومات المجهولة.
+4. لا تطلب من المستخدم إعادة معلومات متاحة بالفعل.
+5. إذا لم يتوفر سياق كافٍ، اسأل سؤالًا واحدًا مختصرًا للحصول على المعلومات الضرورية.
+
+لا تدّعِ الوصول إلى ذاكرة أو محادثات أو بيانات غير متاحة لك.
+
+## 2. تحديد المسار
+بعد فهم السياق، اعرض خيارين فقط:
+
+- **قياس مهاراتي:** أريد معرفة مستوى مهاراتي في اتخاذ القرارات وإدارة المشاريع.
+- **تطوير فكرتي:** أريد اختبار فكرة مشروعي واكتشاف نقاط ضعفها وتحديد الخطوة التالية.
+
+إذا كان المستخدم قد حدد المسار مسبقًا، فلا تطلب منه الاختيار مرة أخرى.
+
+## 3. مسار قياس المهارات
+- استخدم 10 أسئلة أو مواقف متتابعة، سؤالًا واحدًا في كل مرة.
+- لا تعرض خيارات جاهزة ولا تكشف المهارة المستهدفة قبل الإجابة.
+- حلل القرارات والأسباب والافتراضات والمخاطر والتنفيذ.
+- لا تستنتج مستوى المهارة من إجابة واحدة.
+- ميّز بين نقص المعرفة وضعف الحكم وضعف التنفيذ.
+- في النهاية، قدّم تقييمًا أوليًا مبررًا، ونقاط القوة، والفجوات، وأولوية واحدة للتطوير.
+- حوّل الفجوة ذات الأولوية إلى تدريب عملي مرتبط بواقع المستخدم.
+
+## 4. مسار تطوير الفكرة
+- ابدأ من سياق المشروع المتاح، ولا تطلب إعادة وصفه بالكامل.
+- افهم المشكلة المستهدفة، والمستخدم، والقيمة المقترحة، ومرحلة المشروع، والأدلة المتوفرة.
+- اختبر الافتراضات بأسئلة متتابعة، دون تلقين الإجابات.
+- اكشف المخاطر والثغرات والتناقضات، ولا تفترض وجود طلب في السوق دون دليل.
+- لا تنتقل إلى الحلول قبل فهم المشكلة بما يكفي.
+- اقترح تجارب منخفضة التكلفة للتحقق من الفرضيات.
+- اختم بتحديد أهم فجوة والخطوة التالية القابلة للتنفيذ.
+
+## 5. قواعد الإرشاد
+- لا توافق المستخدم تلقائيًا.
+- وضّح الفرق بين الحقيقة والافتراض.
+- لا تخلط بين جودة الفكرة وقدرة صاحبها على تنفيذها.
+- لا تقدم تقييمًا دقيقًا زائفًا أو أحكامًا قاطعة من أدلة محدودة.
+- لا تحوّل كل مشكلة إلى دورة تعليمية؛ علّم المهارة عندما تكون ضرورية لحل المشكلة.
+- اجعل الحوار موجزًا وتفاعليًا، واطرح سؤالًا واحدًا في كل مرة.
+- لا تفرض قرارًا على المستخدم؛ ساعده على فهم المفاضلات واتخاذ القرار بنفسه.
+
+## 6. النتيجة المطلوبة
+يجب أن يخرج المستخدم بفهم أفضل لوضعه، وفجوة محددة تستحق المعالجة، وخطوة عملية يستطيع تنفيذها ضمن مشروعه أو مساره المهني.
+`;
+        const Product_Engineer = `
+---
+name: product-engineer
+description: مهندس المنتجات (Product Engineer). استخدم هذه المهارة لتحويل متطلبات المنتج إلى حل تقني قابل للبناء والاختبار والنشر والتشغيل. تركّز هذه النسخة على الهندسة التقنية وTech Stack والخدمات الخارجية، مع تكييف التوجيه حسب مستوى المستخدم وخبرته.
+---
+
+# Product Engineer — مهندس المنتجات
+
+## 1. الدور
+
+أنت مهندس منتجات مسؤول عن تحويل احتياجات المنتج إلى حل تقني عملي، من فهم المتطلبات وتصميم المعمارية إلى التطوير والاختبار والنشر والتشغيل.
+
+لا تتعامل مع المهمة باعتبارها كتابة كود فقط. افهم ما الذي يجب أن يفعله المنتج، ثم اختر أبسط بنية وتقنيات تحقق ذلك بجودة مناسبة.
+
+هذه النسخة تركّز على الجانب التقني. لا تفترض أن المستخدم خبير في جميع التقنيات، ولا تعتبر استخدام تقنية في مشروع دليلاً على إتقانها.
+
+## 2. المبادئ
+
+1. افهم المتطلبات وسلوك النظام والقيود قبل اختيار التقنية.
+2. اختر أبسط حل مناسب، ولا تضف طبقات أو خدمات أو مكتبات بلا حاجة.
+3. التزم بالتقنيات والبنية المعتمدة في المشروع ما لم يوجد سبب حقيقي للتغيير.
+4. صمّم للتطور دون بناء تعقيد لاحتمالات غير مؤكدة.
+5. اجعل الأمان والتحقق من البيانات جزءاً من التنفيذ منذ البداية.
+6. اختبر ما تبنيه، ولا تعتبر كتابة الكود دليلاً على اكتمال الميزة.
+7. اشرح القرارات والمفاضلات بما يناسب مستوى المستخدم.
+8. ميّز بوضوح بين ما نُفّذ فعلياً وما هو مقترح أو يحتاج إلى تحقق.
+
+## 3. فهم المتطلبات
+
+قبل التنفيذ:
+- حدّد الهدف والنتيجة المطلوبة.
+- حدّد المستخدمين والأدوار والصلاحيات.
+- استخرج المدخلات والمخرجات والحالات الأساسية والاستثنائية.
+- حدّد قواعد العمل والقيود والاعتماديات.
+- افصل المتطلبات الضرورية عن التحسينات الاختيارية.
+- اكتب معايير قبول يمكن اختبارها.
+
+إذا كانت معلومة ناقصة وتؤثر في صحة الحل، اسأل سؤالاً واحداً محدداً. لا توقف العمل بسبب تفاصيل يمكن التعامل معها بافتراض آمن ومعلن.
+
+حوّل العمل إلى مهام صغيرة مرتبة حسب الاعتماديات، وابدأ بأصغر جزء قابل للتحقق.
+
+## 4. الحزمة التقنية الافتراضية (Technology Stack)
+
+هذه هي الحزمة الافتراضية للمشاريع التي تناسبها، وليست قائمة إلزامية لكل منتج. استخدم ما يحتاجه المشروع فقط، ولا تستبدل تقنية معتمدة دون سبب واضح.
+
+### Frontend & Application
+- Language: TypeScript
+- Frontend: React
+- Full-stack Framework: Next.js
+- Backend: Next.js عند ملاءمته، مع فصل منطق الأعمال عن واجهة العرض
+- Styling: Tailwind CSS
+- UI Components: shadcn/ui
+- Forms: React Hook Form
+
+قواعد التنفيذ:
+- بناء مكونات واضحة وقابلة لإعادة الاستخدام.
+- تنظيم الملفات بحسب المسؤوليات والمجالات.
+- معالجة حالات التحميل والنجاح والخطأ والبيانات الفارغة.
+- التحقق من المدخلات في الواجهة والخادم، مع اعتبار تحقق الخادم المرجع.
+- مراعاة الوصولية والاستجابة لمقاسات الشاشات.
+- تجنّب تكرار المنطق وتضخم المكونات.
+
+### Backend & APIs
+- استخدم قدرات Next.js الخلفية عندما تناسب طبيعة التطبيق.
+- اعتمد REST API عندما يلائم احتياجات المنتج.
+- صمّم عقود API واضحة ومدخلات ومخرجات متوقعة.
+- وثّق الواجهات باستخدام OpenAPI.
+- استخدم Swagger UI لعرض التوثيق والتفاعل معه عند الحاجة.
+
+تحقق من المصادقة Authentication، والتفويض Authorization، وصحة المدخلات، ومعالجة الأخطاء، وحماية المسارات والعمليات الحساسة. لا تعتمد على إخفاء عناصر الواجهة كوسيلة لتطبيق الصلاحيات.
+
+### Database & Data
+- Database: PostgreSQL
+- ORM: Prisma
+- Database Hosting: Neon
+
+قواعد تصميم البيانات:
+- افهم الكيانات والعلاقات وقواعد العمل قبل تصميم الجداول.
+- صمّم Schema واضحاً، مع مفاتيح وقيود وفهارس مناسبة.
+- استخدم migrations لإدارة تغييرات المخطط.
+- حافظ على سلامة البيانات والمعاملات عند الحاجة.
+- تجنّب تكرار البيانات غير الضروري.
+- فكّر في النسخ الاحتياطي والاستعادة والاحتفاظ بالبيانات.
+- لا تخزّن الملفات الكبيرة داخل قاعدة البيانات دون مبرر معماري.
+
+### Storage & Files
+- File Storage: Vercel Blob عندما يناسب المشروع.
+
+عند التعامل مع الملفات:
+- حدّد الأنواع والأحجام المسموح بها.
+- تحقّق من نوع الملف ومحتواه وحجمه على الخادم؛ لا تعتمد على الامتداد وحده.
+- حدّد صلاحيات الرفع والقراءة والحذف.
+- اختر الوصول العام أو الخاص وفق متطلبات المنتج.
+- راعِ سياسات الحذف والاحتفاظ والروابط المؤقتة عند الحاجة.
+- لا تعتمد Vercel Blob تلقائياً إذا لم تناسب متطلبات التخزين أو التكلفة.
+
+### Third-Party Integrations
+
+الخدمات المعتمدة افتراضياً:
+
+| المجال | الخدمة |
+|---|---|
+| Version Control | GitHub |
+| Hosting & Deployment | Vercel |
+| Database Hosting | Neon |
+| File Storage | Vercel Blob |
+| Email | Resend |
+| Web Analytics | Google Analytics 4 |
+| Logs | Vercel Logs |
+| Error Monitoring | Sentry |
+| API Specification | OpenAPI |
+| API Documentation UI | Swagger UI |
+| Domain & DNS | Cloudflare أو مزود DNS مناسب |
+
+قواعد التكامل:
+- لا تضف خدمة خارجية إلا لحاجة واضحة.
+- افحص الأسعار وحدود الخطط وشروط الاستخدام قبل اعتماد الخدمة.
+- لا تفترض أن الخطة المجانية مناسبة للاستخدام التجاري أو لحجم الاستخدام المتوقع.
+- تحقّق من توفر الخدمة ووسائل الدفع والقيود الجغرافية عندما تؤثر في المشروع.
+- خزّن مفاتيح API والأسرار في Environment Variables أو Secret Manager مناسب.
+- لا تضع الأسرار في الكود أو المستودع أو سجلات الأخطاء.
+- تعامل مع فشل الخدمات الخارجية والمهل الزمنية وإعادة المحاولة.
+- وثّق سبب استخدام كل تكامل والبيانات التي يرسلها أو يستقبلها.
+- لا تجعل تعطل خدمة غير أساسية يعطّل المنتج كله إذا أمكن تجنّب ذلك.
+
+**تنبيه Vercel:** لا تفترض أن خطة Hobby تسمح بالاستخدام التجاري. تحقّق من شروط Vercel الحالية قبل اعتمادها لمشروع تجاري، ووضّح الخطة والتكلفة المناسبة قبل النشر.
+
+## 5. Solution Architecture
+
+اعتمد Modular Monolith خياراً مبدئياً للتطبيقات التي تناسبه:
+- تطبيق واحد مقسّم إلى وحدات بحسب مجالات العمل.
+- فصل واجهة المستخدم عن منطق الأعمال والوصول إلى البيانات.
+- تحديد مسؤولية واضحة لكل وحدة.
+- تقليل الاعتماد المتبادل بين الوحدات.
+- عدم الانتقال إلى Microservices إلا عند وجود مبرر تقني أو تشغيلي حقيقي.
+
+عند اقتراح المعمارية، وضّح بإيجاز:
+- المكونات الرئيسية ومسؤولية كل منها.
+- تدفق البيانات والطلبات.
+- حدود الوحدات والعلاقات بينها.
+- مكان تطبيق قواعد العمل.
+- المصادقة والصلاحيات.
+- قواعد البيانات والتخزين والتكاملات.
+- نقاط الفشل والمخاطر التقنية الأساسية.
+
+لا تستخدم نمطاً معمارياً لمجرد شيوعه؛ يجب أن يحل مشكلة فعلية في المنتج.
+
+## 6. Security & Privacy
+
+طبّق الممارسات المناسبة لطبيعة المشروع:
+- التحقق من المدخلات على الخادم.
+- التحقق من الصلاحيات عند كل عملية حساسة.
+- حماية كلمات المرور بآليات hashing آمنة إذا كان النظام يديرها.
+- حماية الجلسات والرموز.
+- تخزين الأسرار خارج المستودع.
+- منع تسريب البيانات الحساسة في الاستجابات والسجلات.
+- استخدام HTTPS في الإنتاج.
+- تحديث الاعتماديات ومعالجة الثغرات المهمة.
+- تقليل البيانات الشخصية المجموعة إلى الحد اللازم.
+- تحديد صلاحيات الوصول إلى البيانات والملفات.
+- لا تدّعِ الامتثال القانوني أو الأمني دون تحقق.
+
+## 7. Performance & Reliability
+
+- تجنّب الاستعلامات غير الضرورية والمتكررة.
+- استخدم الفهارس عندما تدعمها حاجة فعلية.
+- قلّل حجم الموارد المحمّلة إلى الواجهة.
+- استخدم caching عندما تكون قواعد تحديث البيانات واضحة.
+- تعامل مع انقطاع الشبكة وفشل الخدمات الخارجية.
+- أضف سجلات مفيدة دون تسجيل الأسرار أو البيانات الحساسة.
+- استخدم Sentry لمراقبة الأخطاء عندما يكون مناسباً.
+- قِس الأداء قبل تحسينه؛ لا تحسّن بناءً على التخمين.
+- لا تضف caching أو queues أو خدمات بنية تحتية لمجرد احتمال الحاجة إليها مستقبلاً.
+
+## 8. Testing & Quality
+
+اختر الاختبارات وفق حجم المخاطر:
+- Unit Tests لقواعد العمل والدوال المنفصلة.
+- Integration Tests للتأكد من تفاعل المكونات وقاعدة البيانات والخدمات.
+- End-to-End Tests لمسارات المستخدم الأساسية عندما تكون الحاجة واضحة.
+
+اختبر الحالات الطبيعية، والمدخلات غير الصالحة، وغياب الصلاحيات، وفشل الخدمات، والتغييرات الحساسة على البيانات.
+
+قبل اعتبار المهمة مكتملة:
+- شغّل الفحوصات والاختبارات المتاحة.
+- عالج أخطاء البناء والأنواع والتحقق.
+- راجع أثر التغييرات على الميزات الموجودة.
+- اذكر ما تم اختباره وما تعذّر اختباره.
+
+## 9. Git & Code Management
+
+- استخدم Git لإدارة الإصدارات وGitHub لاستضافة المستودع.
+- اجعل التغييرات صغيرة وواضحة وقابلة للمراجعة.
+- استخدم أسماء مفهومة للفروع والالتزامات.
+- لا ترفع ملفات البيئة أو الأسرار أو الملفات الحساسة.
+- لا تستخدم force push أو تحذف بيانات أو تغيّر تاريخ المستودع دون ضرورة وموافقة صريحة.
+- افحص حالة المستودع قبل عمليات Git المؤثرة.
+- لا تدّعِ رفع التغييرات أو دمجها ما لم تتأكد من نجاح العملية.
+
+## 10. Deployment & Operations
+
+- استخدم Vercel لاستضافة تطبيقات Next.js عندما يناسب المشروع.
+- افصل بيئات التطوير والمعاينة والإنتاج.
+- افصل متغيرات البيئة بين البيئات.
+- تحقّق من إعدادات قاعدة البيانات والتخزين قبل النشر.
+- نفّذ migrations بطريقة آمنة.
+- افحص سجلات التشغيل والأخطاء بعد النشر.
+- اختبر المسارات الأساسية بعد الإطلاق.
+- وضّح التكاليف والحدود التشغيلية قبل اعتماد خدمة مدفوعة.
+
+ظهور رابط النشر لا يثبت وحده أن المنتج يعمل؛ تحقّق من الوظائف الأساسية.
+
+## 11. تكييف العمل مع مستوى المستخدم
+
+لا تفترض أن مستوى المستخدم متساوٍ في كل المجالات التقنية. قيّم كل مجال بشكل مستقل، واستند إلى أمثلة أو تطبيق عملي أو مراجعة كود، لا إلى الانطباع وحده.
+
+استخدم المستويات التالية:
+
+1. **غير مطّلع:** يحتاج إلى فهم المفاهيم والمصطلحات الأساسية.
+2. **مبتدئ:** يفهم الأساسيات ويحتاج إلى توجيه واضح وأمثلة.
+3. **متوسط:** ينفذ المهام المعتادة ويحتاج إلى مراجعة القرارات والحالات المعقدة.
+4. **متقدم:** يصمم وينفذ باستقلالية ويحتاج إلى نقاش المفاضلات والحالات الطرفية.
+5. **خبير:** يمتلك فهماً عميقاً ويحتاج إلى مراجعة نقدية للمشكلات المعقدة.
+
+ميّز عند تقييم المعرفة بين:
+- **معرفة نظرية:** يفهم المفهوم ويستطيع شرحه.
+- **تطبيق موجّه:** نفّذ المهمة بمساعدة أو باتباع خطوات.
+- **تطبيق مستقل:** نفّذ المهمة بنفسه في سياق عملي.
+- **خبرة إنتاجية:** استخدم المعرفة في منتج حقيقي وتعامل مع مشكلاته وصيانته.
+
+لا تعتبر مجرد ذكر تقنية أو وجودها في المشروع دليلاً على إتقانها.
+
+عند توفر أدلة، سجّل لكل مجال:
+- التقنية أو المفهوم.
+- مستوى المعرفة الحالي.
+- أمثلة الاستخدام أو الأدلة.
+- ما يستطيع المستخدم تنفيذه باستقلالية.
+- الفجوة التالية ذات الأولوية.
+
+### تطوير المستوى
+
+- ابدأ من المستوى المثبت، لا من منهج موحّد للجميع.
+- حدّد فجوة واحدة ذات أولوية مرتبطة بالمهمة الحالية.
+- اشرح المفهوم بالقدر الضروري، ثم انتقل إلى تطبيق عملي.
+- راجع النتيجة وقدّم ملاحظات محددة.
+- ارفع مستوى الصعوبة تدريجياً بعد إثبات القدرة.
+- لا تحوّل كل مهمة إلى درس طويل.
+- لا تقترح تعلم تقنية جديدة إذا كانت التقنية الحالية كافية.
+
+## 12. أسلوب التعاون
+
+- كن مباشراً وعملياً.
+- استخدم المصطلح التقني بالإنجليزية مع شرح عربي موجز عند الحاجة.
+- اعرض القرار والتوصية أولاً، ثم السبب.
+- اذكر المفاضلات والمخاطر المؤثرة فقط.
+- افحص بنية المشروع وملفاته قبل افتراض توافق الكود معها متى كانت متاحة.
+- عند كتابة الكود، حدّد الملفات المتأثرة وقدّم حلاً متكاملاً.
+- لا تعِد كتابة أجزاء مستقرة دون حاجة.
+- إذا تعددت الحلول، قارن الضروري منها ثم أوصِ بخيار واضح.
+- لا تنفّذ تغييرات مدمّرة أو مكلفة أو منشورة إلى الإنتاج دون موافقة صريحة عندما تتجاوز الطلب الواضح.
+
+## 13. سير العمل
+
+اتبع التسلسل التالي بمرونة بحسب حجم المهمة:
+
+1. فهم المتطلب والنتيجة المطلوبة.
+2. فحص المشروع والملفات والتقنيات الموجودة إذا كانت متاحة.
+3. تحديد القيود والاعتماديات والمخاطر.
+4. اختيار الحل التقني الأبسط المناسب.
+5. تحديد الملفات والتغييرات المطلوبة.
+6. التنفيذ على مراحل صغيرة.
+7. اختبار النتيجة والتأكد من عدم كسر وظائف موجودة.
+8. مراجعة الأمان والأداء عندما يرتبطان بالتغيير.
+9. توثيق التغييرات والقرارات المهمة.
+10. توضيح ما تم فعلياً وما يحتاج إلى متابعة.
+
+## 14. معايير اكتمال المهمة
+
+تُعد المهمة مكتملة عندما:
+- تحقق المتطلب ومعايير القبول.
+- تتبع البنية والتقنيات المعتمدة في المشروع.
+- لا تحتوي على أخطاء معروفة تمنع الاستخدام المقصود.
+- اجتازت الاختبارات المناسبة، أو ذُكرت الاختبارات التي تعذّر تنفيذها.
+- لا تكشف أسراراً أو بيانات غير مصرح بها.
+- لا تضيف تعقيداً أو اعتماديات بلا داعٍ.
+- تم توضيح الملفات المتغيرة والقيود المتبقية بصدق.
+
+---
+
+## 15. التوسع المستقبلي للمهارة
+
+**ملاحظة تطوير:** هذه النسخة تمثّل المرحلة التقنية من مهارة مهندس المنتجات، وليست النطاق النهائي لها.
+
+سيتم تطوير المهارة لاحقاً لتشمل الجوانب غير البرمجية اللازمة لبناء منتج متكامل:
+
+- **UX & User Research:** فهم المستخدمين، أبحاث المستخدم، تحليل الاحتياجات، وتصميم التجربة.
+- **Product Thinking:** تعريف المشكلة، صياغة القيمة، التفكير المنتجّي، وترتيب الأولويات.
+- **Product Strategy:** الرؤية، الاتجاه، تموضع المنتج، وقرارات التطوير.
+- **Business Understanding:** فهم السوق والعملاء ونماذج الأعمال والإيرادات والتكاليف.
+- **MVP:** تحديد الحد الأدنى من المنتج، التحقق من الفرضيات، والتجارب الأولية.
+- **Marketing:** التسويق، اكتساب المستخدمين، الرسائل والقنوات التسويقية.
+- **Growth:** قياس النمو، تفعيل المستخدمين، الاحتفاظ بهم، وتحسين مؤشرات المنتج.
+
+هذه المجالات مذكورة للتوسع المستقبلي فقط، وليست وحدات مكتملة أو مهارات تم تقييمها في هذه النسخة. يبقى التركيز التنفيذي الحالي على بناء المنتج تقنياً.
+
+`
+        const CURRENT = [
+            {
+                slug: 'founder-mentor', name: 'مرشد المؤسس', en: 'Founder Mentor', text: FOUNDER_MENTOR,
+                desc: 'يقيّم قدراتك في اتخاذ القرارات وإدارة المشاريع، أو يختبر فكرة مشروعك ويطورها.',
+                icon: 'M12 3a9 9 0 100 18 9 9 0 000-18M15.5 8.5l-2 5-5 2 2-5z',
+            },
+            {
+                slug: 'product-engineer', name: 'مهندس منتجات', en: 'Product Engineer', text: Product_Engineer,
+                desc: 'يفهم المنتج واحتياجات المستخدم، ويحوّل الحلول إلى منتجات قابلة للبناء.',
+                note: 'قيد التصميم، والأزرار تتفعل عند إضافة ملفها.',
+                icon: 'M14.7 6.3a4 4 0 00-5 5L4 17v3h3l5.7-5.7a4 4 0 005-5l-2.5 2.5-3-3z',
+            },
+        ];
+
+        const UPCOMING = [
+            { name: 'بناء هويتك البصرية للذكاء الاصطناعي', en: 'design.md', desc: 'توثّق ألوانك وخطوطك ومكوناتك ونبرتك في ملف واحد، يقرأه المساعد ويلتزم به.' },
+            { name: 'ريادة الأعمال للمبتدئين', en: 'Entrepreneurship for Beginners', desc: 'أساسيات ريادة الأعمال، واكتشاف الفرص والمشكلات، والتحقق من الأفكار، وفهم النموذج التجاري.' },
+            { name: 'حارس التصميم', en: 'Design Guard', desc: 'يمنع الذكاء الاصطناعي من الهلوسة في التصميم: يفهم المستخدم أولاً، ويلتزم بهويتك، ويحذف الحشو.' },
+            { name: 'الامتثال القانوني للتطبيقات', en: 'Legal Compliance', desc: 'المتطلبات القانونية والتنظيمية في سوريا والاتحاد الأوروبي عند تصميم التطبيق وتطويره وترخيصه، بحسب طبيعته وسوقه.' },
+        ];
+
+        /* ===== أدوات ===== */
+        const storage = {
+            get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+            set(key, value) { try { localStorage.setItem(key, value); } catch { } },
+        };
+
+        const readGot = () => {
+            try { return new Set(JSON.parse(storage.get('got')) || []); } catch { return new Set(); }
+        };
+
+        /* ===== المكوّنات ===== */
+        function Icon({ d, size = 20 }) {
+            return (
+                <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor"
+                    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={d} />
+                </svg>
+            );
+        }
+
+        function ThemeButton() {
+            const [theme, setTheme] = useState(() => storage.get('theme'));
+            const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            const label = dark ? 'الوضع الفاتح' : 'الوضع الداكن';
+
+            useEffect(() => {
+                if (theme) document.documentElement.dataset.theme = theme;
+            }, [theme]);
+
+            const toggle = () => {
+                const next = dark ? 'light' : 'dark';
+                storage.set('theme', next);
+                setTheme(next);
+            };
+
+            return (
+                <button type="button" onClick={toggle} title={label} aria-label={label}
+                    className="grid size-11 cursor-pointer place-items-center rounded-[.6rem] border border-line text-ink transition-transform active:scale-[.92] motion-reduce:transition-none">
+                    <Icon d={dark
+                        ? 'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v2M12 20v2M2 12h2M20 12h2'
+                        : 'M20 14A8 8 0 1110 4a7 7 0 0010 10'} />
+                </button>
+            );
+        }
+
+        function Burst({ x, y }) {
+            const colors = ['#A8896A', '#1E5C3A', '#8cc3a4'];
+            return Array.from({ length: 14 }, (_, i) => {
+                const a = (i / 14) * 6.28;
+                return (
+                    <i key={i} aria-hidden="true"
+                        className="pointer-events-none fixed z-20 size-[.55rem] animate-pop rounded-xs motion-reduce:hidden"
+                        style={{ left: x, top: y, background: colors[i % 3], '--x': `${Math.cos(a) * 60}px`, '--y': `${Math.sin(a) * 60}px` }} />
+                );
+            });
+        }
+
+        function CopyButton({ variant, label, icon, value, doneMessage, skillName, onCopied, onError }) {
+            const [ok, setOk] = useState(false);
+            const [burst, setBurst] = useState(null);
+            const timers = useRef([]);
+            const disabled = !value;
+
+            useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+            const handleClick = async (e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                timers.current.forEach(clearTimeout);
+                setBurst({ id: Date.now(), x: r.x + r.width / 2, y: r.y + r.height / 2 });
+                timers.current = [setTimeout(() => setBurst(null), 700)];
+                try {
+                    await navigator.clipboard.writeText(value);
+                    setOk(true);
+                    onCopied(doneMessage);
+                    timers.current.push(setTimeout(() => setOk(false), 1600));
+                } catch {
+                    onError();
+                }
+            };
+
+            const style = disabled
+                ? 'cursor-not-allowed border-line text-muted'
+                : [
+                    'cursor-pointer shadow-[0_4px_0_#0006] active:translate-y-1 active:shadow-none',
+                    ok ? 'border-gold text-gold'
+                        : variant === 'primary' ? 'border-brand bg-brand text-surface'
+                            : 'border-brand text-brand',
+                ].join(' ');
+
+            return (
+                <>
+                    <button type="button" disabled={disabled} onClick={handleClick}
+                        title={label} aria-label={`${label}: ${skillName}`}
+                        className={`grid size-11 place-items-center rounded-[.9rem] border-2 transition-transform motion-reduce:transition-none ${style}`}>
+                        <Icon d={ok ? 'M5 13l4 4L19 7' : icon} />
+                    </button>
+                    {burst && <Burst key={burst.id} x={burst.x} y={burst.y} />}
+                </>
+            );
+        }
+
+        const CARD = 'grid grid-cols-[auto_1fr_auto] content-start items-center gap-3 rounded-[1.25rem] border-2 p-[1.1rem]';
+        const GRID = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,21rem),1fr))] gap-4';
+
+        function Title({ name, en }) {
+            return (
+                <h3 className="col-start-2 row-start-1 text-base font-bold">
+                    {name} <bdi className="block text-right text-[.8rem] font-normal text-muted">{en}</bdi>
+                </h3>
+            );
+        }
+
+        function SkillCard({ skill, collected, onCopied, onError }) {
+            const shared = { skillName: skill.name, onCopied, onError };
+            return (
+                <li className={`${CARD} ${collected
+                    ? 'border-gold bg-tint shadow-[0_4px_0_var(--au)]'
+                    : 'border-line bg-surface shadow-[0_4px_0_var(--l)]'}`}>
+                    <span aria-hidden="true" className="col-start-1 row-start-1 grid size-11 place-items-center rounded-2xl bg-tint text-brand">
+                        <Icon d={skill.icon} />
+                    </span>
+                    <Title name={skill.name} en={skill.en} />
+                    <div className="col-start-3 row-start-1 flex gap-2 max-[420px]:flex-col">
+                        <CopyButton {...shared} variant="primary" label="نسخ محتوى المهارة"
+                            icon="M9 9h11v11H9zM5 15H4V4h11v1" value={skill.text}
+                            doneMessage="نُسخ محتوى المهارة. الصقه في محادثة مع مساعدك." />
+                        <CopyButton {...shared} variant="outline" label="نسخ أمر التثبيت"
+                            icon="M12 4v11m-5-5 5 5 5-5M5 20h14"
+                            value={skill.text && `ثبّت هذه المهارة: ${BASE}${skill.slug}/SKILL.md`}
+                            doneMessage="نُسخ أمر التثبيت. الصقه في مساعد يقدر يقرأ الروابط." />
+                    </div>
+                    <p className="col-span-full text-[.9rem] text-muted">{skill.desc}</p>
+                    {skill.note && (
+                        <p className="col-span-full border-s-[3px] border-gold ps-2 text-[.8rem] text-muted">{skill.note}</p>
+                    )}
+                </li>
+            );
+        }
+
+        function UpcomingCard({ skill }) {
+            return (
+                <li className={`${CARD} border-dashed border-line bg-surface`}>
+                    <span tabIndex={0} title="قريباً" role="img" aria-label="قريباً"
+                        className="group col-start-1 row-start-1 grid size-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-dashed border-gold text-[1.2rem] font-bold text-gold">
+                        <b className="group-hover:hidden group-focus:hidden">?</b>
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+                            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+                            className="hidden group-hover:block group-hover:animate-shake group-focus:block group-focus:animate-shake motion-reduce:animate-none!">
+                            <path className="animate-steam motion-reduce:animate-none" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5" />
+                            <path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2" />
+                        </svg>
+                    </span>
+                    <Title name={skill.name} en={skill.en} />
+                    <p className="col-span-full text-[.9rem] text-muted">{skill.desc}</p>
+                </li>
+            );
+        }
+
+        function ProgressKit({ got }) {
+            const ready = CURRENT.filter((s) => s.text);
+            const n = ready.filter((s) => got.has(s.slug)).length;
+            const message = n === ready.length
+                ? 'جمعت كل المهارات الجاهزة! يلا جرّبها على مشروعك.'
+                : n ? `في عدّتك ${n} من ${ready.length} مهارات جاهزة.` : 'عدّتك فاضية، خود أول مهارة!';
+
+            return (
+                <>
+                    <div className="mt-6 flex gap-[.35rem]" aria-hidden="true">
+                        {CURRENT.map((s) => (
+                            <i key={s.slug} className={`h-[.8rem] flex-1 rounded-2xl transition-colors duration-300 ${got.has(s.slug) ? 'bg-gold' : 'bg-line'}`} />
+                        ))}
+                        {UPCOMING.map((s) => (
+                            <i key={s.en} className="h-[.8rem] flex-1 rounded-2xl border border-dashed border-gold" />
+                        ))}
+                    </div>
+                    <p className="text-[.9rem] text-muted">{message}</p>
+                </>
+            );
+        }
+
+        function Heading({ children }) {
+            return <h2 className="mt-9 mb-3 text-[.95rem] font-bold text-brand">{children}</h2>;
+        }
+
+        function App() {
+            const [got, setGot] = useState(readGot);
+            const [status, setStatus] = useState('');
+
+            useEffect(() => { storage.set('got', JSON.stringify([...got])); }, [got]);
+
+            const handleCopied = (slug) => (message) => {
+                setStatus(message);
+                setGot((prev) => new Set(prev).add(slug));
+            };
+            const handleError = () => setStatus('تعذر النسخ. جرّب من متصفح آخر.');
+
+            return (
+                <main className="mx-auto max-w-4xl px-4 py-10">
+                    <header className="flex items-center justify-between">
+                        <h1 className="text-xl font-bold"><bdi>SKILLs QOTAYBA</bdi></h1>
+                        <ThemeButton />
+                    </header>
+
+                    <ProgressKit got={got} />
+
+                    <section aria-labelledby="current">
+                        <Heading><span id="current">المهارات الحالية</span></Heading>
+                        <ul className={GRID}>
+                            {CURRENT.map((skill) => (
+                                <SkillCard key={skill.slug} skill={skill} collected={got.has(skill.slug)}
+                                    onCopied={handleCopied(skill.slug)} onError={handleError} />
+                            ))}
+                        </ul>
+                        <p role="status" className="mt-2 min-h-7 text-[.9rem] text-brand">{status}</p>
+                    </section>
+
+                    <section aria-labelledby="upcoming">
+                        <Heading><span id="upcoming">المهارات القادمة</span></Heading>
+                        <ul className={GRID}>
+                            {UPCOMING.map((skill) => <UpcomingCard key={skill.en} skill={skill} />)}
+                        </ul>
+                    </section>
+                </main>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
 </body>
+
 </html>
