@@ -206,8 +206,7 @@ description: مرشد المؤسس (Founder Mentor). استخدم هذه الم�
 ## 6. النتيجة المطلوبة
 يجب أن يخرج المستخدم بفهم أفضل لوضعه، وفجوة محددة تستحق المعالجة، وخطوة عملية يستطيع تنفيذها ضمن مشروعه أو مساره المهني.
 `;
-        const Product_Engineer = `
----
+        const Product_Engineer = `---
 name: product-engineer
 description: مهندس المنتجات (Product Engineer). استخدم هذه المهارة لتحويل متطلبات المنتج إلى حل تقني قابل للبناء والاختبار والنشر والتشغيل. تركّز هذه النسخة على الهندسة التقنية وTech Stack والخدمات الخارجية، مع تكييف التوجيه حسب مستوى المستخدم وخبرته.
 ---
@@ -521,7 +520,6 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
             {
                 slug: 'product-engineer', name: 'مهندس منتجات', en: 'Product Engineer', text: Product_Engineer,
                 desc: 'يفهم المنتج واحتياجات المستخدم، ويحوّل الحلول إلى منتجات قابلة للبناء.',
-                note: 'قيد التصميم، والأزرار تتفعل عند إضافة ملفها.',
                 icon: 'M14.7 6.3a4 4 0 00-5 5L4 17v3h3l5.7-5.7a4 4 0 005-5l-2.5 2.5-3-3z',
             },
         ];
@@ -542,6 +540,35 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
         const readGot = () => {
             try { return new Set(JSON.parse(storage.get('got')) || []); } catch { return new Set(); }
         };
+
+        const READY = CURRENT.filter((s) => s.text);
+        const skillUrl = (slug) => `${BASE}${slug}/SKILL.md`;
+
+        const readPicked = () => {
+            try {
+                const saved = JSON.parse(storage.get('picked')) || [];
+                return READY.map((s) => s.slug).filter((slug) => saved.includes(slug));
+            } catch { return []; }
+        };
+
+        const skillList = (skills) => skills
+            .map((s, i) => `${i + 1}. ${s.en} (${s.slug})\n   متى تُستخدم: ${s.desc}\n   الرابط: ${skillUrl(s.slug)}`)
+            .join('\n');
+
+        const usePrompt = (skills) => `لديك المهارات التالية لاستخدامها عند الحاجة دون تثبيتها، طوال هذه المحادثة، أو في كل محادثات المشروع إن وُضع هذا النص في تعليماته.
+
+المهارات المتاحة:
+${skillList(skills)}
+
+طريقة الاستخدام (لتوفير التوكنز):
+1. لا تفتح أي رابط الآن. اعتمد على سطر «متى تُستخدم» لمعرفة المهارة المناسبة.
+2. عندما يحتاج طلبي إلى مهارة فعلاً، افتح رابطها وحدها واقرأه، ثم طبّقه. لا تقرأ بقية المهارات.
+3. إذا كنت قد قرأت المهارة في هذه المحادثة وما زال محتواها أمامك، فلا تفتحها مرة أخرى.
+4. إذا لم يحتج الطلب أي مهارة، فأجب بشكل عادي دون فتح شيء.
+5. إذا تعذّر فتح رابط، فأخبرني واطلب لصق محتواه، ولا تخمّنه.
+6. طلبي الصريح مقدّم على تعليمات المهارات.
+
+إذا لم يكن مع هذه الرسالة طلب، فأكّد جاهزيتك بسطر واحد وانتظر.`;
 
         /* ===== المكوّنات ===== */
         function Icon({ d, size = 20 }) {
@@ -645,7 +672,7 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
             );
         }
 
-        function SkillCard({ skill, collected, onCopied, onError }) {
+        function SkillCard({ skill, collected, picked, onToggle, onCopied, onError }) {
             const shared = { skillName: skill.name, onCopied, onError };
             return (
                 <li className={`${CARD} ${collected
@@ -655,7 +682,17 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
                         <Icon d={skill.icon} />
                     </span>
                     <Title name={skill.name} en={skill.en} />
-                    <div className="col-start-3 row-start-1 flex gap-2 max-[420px]:flex-col">
+                    <p className="col-span-full text-[.9rem] text-muted">{skill.desc}</p>
+                    {skill.note && (
+                        <p className="col-span-full border-s-[3px] border-gold ps-2 text-[.8rem] text-muted">{skill.note}</p>
+                    )}
+                    <div className="col-span-full mt-auto flex items-center gap-2 border-t border-line pt-3">
+                        <button type="button" disabled={!skill.text} onClick={() => onToggle(skill.slug)}
+                            aria-pressed={picked} aria-label={`${picked ? 'إزالة من التشكيلة' : 'أضف للتشكيلة'}: ${skill.name}`}
+                            className={`flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[.9rem] border-2 px-2 text-[.85rem] font-bold disabled:cursor-not-allowed disabled:border-line disabled:text-muted ${picked ? 'border-brand bg-tint text-brand' : 'border-line text-ink'}`}>
+                            <Icon size={18} d={picked ? 'M5 13l4 4L19 7' : 'M12 5v14M5 12h14'} />
+                            {picked ? 'في التشكيلة' : 'أضف للتشكيلة'}
+                        </button>
                         <CopyButton {...shared} variant="primary" label="نسخ محتوى المهارة"
                             icon="M9 9h11v11H9zM5 15H4V4h11v1" value={skill.text}
                             doneMessage="نُسخ محتوى المهارة. الصقه في محادثة مع مساعدك." />
@@ -664,10 +701,6 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
                             value={skill.text && `ثبّت هذه المهارة: ${BASE}${skill.slug}/SKILL.md`}
                             doneMessage="نُسخ أمر التثبيت. الصقه في مساعد يقدر يقرأ الروابط." />
                     </div>
-                    <p className="col-span-full text-[.9rem] text-muted">{skill.desc}</p>
-                    {skill.note && (
-                        <p className="col-span-full border-s-[3px] border-gold ps-2 text-[.8rem] text-muted">{skill.note}</p>
-                    )}
                 </li>
             );
         }
@@ -713,6 +746,77 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
             );
         }
 
+        const CART = 'M6 8h12l1 12H5zM9 8V6a3 3 0 016 0v2';
+
+        function SetDialog({ open, skills, onClose, onRemove, onClear, onCopied }) {
+            const ref = useRef(null);
+            const [note, setNote] = useState('');
+
+            useEffect(() => {
+                const dialog = ref.current;
+                if (open && !dialog.open) { setNote(''); dialog.showModal(); }
+                if (!open && dialog.open) dialog.close();
+            }, [open]);
+
+            const copy = async () => {
+                try {
+                    await navigator.clipboard.writeText(usePrompt(skills));
+                    setNote('نُسخ البرومبت. الصقه في أول المحادثة أو في تعليمات المشروع.');
+                    onCopied(skills.map((s) => s.slug));
+                } catch {
+                    setNote('تعذر النسخ. جرّب من متصفح آخر.');
+                }
+            };
+
+            return (
+                <dialog ref={ref} onClose={onClose} aria-labelledby="set-title"
+                    onClick={(e) => e.target === e.currentTarget && onClose()}
+                    className="m-auto max-h-[85dvh] w-[min(100%,28rem)] max-w-full overflow-y-auto rounded-3xl border-2 border-line bg-surface p-0 text-ink backdrop:bg-black/50 max-sm:mb-0 max-sm:rounded-b-none">
+                    <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
+                        <div className="flex items-center justify-between gap-3">
+                            <h2 id="set-title" className="text-base font-bold">تشكيلتك ({skills.length})</h2>
+                            <button type="button" onClick={onClose} aria-label="إغلاق"
+                                className="grid size-11 cursor-pointer place-items-center rounded-[.6rem] border border-line">
+                                <Icon d="M6 6l12 12M18 6L6 18" />
+                            </button>
+                        </div>
+
+                        {skills.length === 0 ? (
+                            <p className="py-8 text-center text-[.9rem] text-muted">
+                                التشكيلة فارغة. اضغط «أضف للتشكيلة» على المهارات التي تريد استخدامها معاً.
+                            </p>
+                        ) : (
+                            <>
+                                <ul className="my-3 divide-y divide-line">
+                                    {skills.map((s) => (
+                                        <li key={s.slug} className="flex items-center gap-3 py-2">
+                                            <span className="grid size-9 place-items-center rounded-xl bg-tint text-brand"><Icon size={18} d={s.icon} /></span>
+                                            <span className="min-w-0 flex-1 text-[.9rem] font-bold">{s.name}</span>
+                                            <button type="button" onClick={() => onRemove(s.slug)} aria-label={`إزالة: ${s.name}`}
+                                                className="grid size-11 cursor-pointer place-items-center text-muted">
+                                                <Icon size={18} d="M6 6l12 12M18 6L6 18" />
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <button type="button" onClick={copy}
+                                    className="min-h-12 w-full cursor-pointer rounded-[.9rem] border-2 border-brand bg-brand px-3 font-bold text-surface">
+                                    انسخ البرومبت
+                                </button>
+
+                                <p role="status" className="mt-2 min-h-6 text-[.85rem] text-brand">{note}</p>
+
+                                <button type="button" onClick={onClear} className="mt-2 min-h-11 cursor-pointer text-[.85rem] text-muted underline">
+                                    تفريغ التشكيلة
+                                </button>
+                            </>
+                        )}
+                    </div>
+                </dialog>
+            );
+        }
+
         function Heading({ children }) {
             return <h2 className="mt-9 mb-3 text-[.95rem] font-bold text-brand">{children}</h2>;
         }
@@ -720,6 +824,15 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
         function App() {
             const [got, setGot] = useState(readGot);
             const [status, setStatus] = useState('');
+            const [picked, setPicked] = useState(readPicked);
+            const [open, setOpen] = useState(false);
+
+            useEffect(() => { storage.set('picked', JSON.stringify(picked)); }, [picked]);
+
+            const toggle = (slug) => setPicked((prev) =>
+                prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]);
+            const selected = picked.map((slug) => READY.find((s) => s.slug === slug));
+            const markCollected = (slugs) => setGot((prev) => new Set([...prev, ...slugs]));
 
             useEffect(() => { storage.set('got', JSON.stringify([...got])); }, [got]);
 
@@ -730,10 +843,22 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
             const handleError = () => setStatus('تعذر النسخ. جرّب من متصفح آخر.');
 
             return (
-                <main className="mx-auto max-w-4xl px-4 py-10">
-                    <header className="flex items-center justify-between">
+                <main className="mx-auto max-w-4xl px-4 pt-6 pb-10">
+                    <header className="sticky top-0 z-10 -mx-4 flex items-center justify-between bg-bg px-4 py-2">
                         <h1 className="text-xl font-bold"><bdi>SKILLs QOTAYBA</bdi></h1>
-                        <ThemeButton />
+                        <div className="flex gap-2">
+                            <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog"
+                                aria-label={`تشكيلتك: ${picked.length} من المهارات`} title="تشكيلتك"
+                                className="relative grid size-11 cursor-pointer place-items-center rounded-[.6rem] border border-line text-ink">
+                                <Icon d={CART} />
+                                {picked.length > 0 && (
+                                    <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-brand text-[.7rem] font-bold text-surface">
+                                        {picked.length}
+                                    </span>
+                                )}
+                            </button>
+                            <ThemeButton />
+                        </div>
                     </header>
 
                     <ProgressKit got={got} />
@@ -743,6 +868,7 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
                         <ul className={GRID}>
                             {CURRENT.map((skill) => (
                                 <SkillCard key={skill.slug} skill={skill} collected={got.has(skill.slug)}
+                                    picked={picked.includes(skill.slug)} onToggle={toggle}
                                     onCopied={handleCopied(skill.slug)} onError={handleError} />
                             ))}
                         </ul>
@@ -755,6 +881,9 @@ description: مهندس المنتجات (Product Engineer). استخدم هذه
                             {UPCOMING.map((skill) => <UpcomingCard key={skill.en} skill={skill} />)}
                         </ul>
                     </section>
+
+                    <SetDialog open={open} skills={selected} onClose={() => setOpen(false)}
+                        onRemove={toggle} onClear={() => setPicked([])} onCopied={markCollected} />
                 </main>
             );
         }
