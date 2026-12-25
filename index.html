@@ -43,6 +43,39 @@ header button{background:none;border-color:var(--l);color:var(--t)}
 .next li>span{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border:1.5px dashed var(--au);border-radius:50%;color:var(--au);font-weight:700}
 .act{justify-content:flex-start}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+.now li,.next li{border:2px solid var(--l);border-radius:1.25rem;background:var(--s);box-shadow:0 4px 0 var(--l)}
+.now li.got{border-color:var(--au);background:var(--lt);box-shadow:0 4px 0 var(--au)}
+.next li{margin-bottom:.9rem;padding:1rem;border-style:dashed;box-shadow:none}
+.ic{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:1rem;background:var(--lt);font-size:1.5rem;rotate:-6deg}
+.now button{border-width:2px;border-radius:.9rem;box-shadow:0 4px 0 #0006}
+.now button:active{transform:translateY(4px);box-shadow:none}
+.now button:disabled{box-shadow:none}
+.next li>span{font-size:1.2rem;width:2.5rem;height:2.5rem;cursor:pointer}
+.kit{margin-top:1.5rem}.kit i{height:.8rem;transition:background .3s}
+.pop{position:fixed;pointer-events:none;z-index:20;width:.55rem;height:.55rem;border-radius:2px;animation:pop .7s ease-out forwards}
+@keyframes pop{to{translate:var(--x) var(--y);rotate:200deg;opacity:0}}
+.wig{animation:wig .4s}
+@keyframes wig{25%{rotate:-18deg}75%{rotate:18deg}}
+@media(max-width:420px){.ic{display:none}}
+@media(prefers-reduced-motion:reduce){.pop{display:none}.wig{animation:none}}
+main{max-width:56rem}
+.now,.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1rem}
+.now li,.now li+li,.next li{display:grid;grid-template-columns:auto 1fr auto;align-content:start;align-items:center;gap:.75rem;margin:0;padding:1.1rem}
+.now li>div:not(.act),.next li>div{display:contents}
+.now h3,.next h3{grid-row:1;grid-column:2}
+.now li p,.next li p{grid-column:1/-1}
+.now .ic,.next li>span{grid-row:1;grid-column:1;display:grid;place-items:center;width:2.75rem;height:2.75rem;rotate:none;color:var(--g)}
+.next li>span{color:var(--au)}
+.now .act{grid-row:1;grid-column:3}
+@media(max-width:420px){.ic{display:grid}.act{flex-direction:column}}
+.next li>span svg{display:none}
+.next li>span:is(:hover,:focus) b{display:none}
+.next li>span:is(:hover,:focus) svg{display:block;animation:shake .35s linear infinite}
+.next li>span:is(:hover,:focus) .steam{animation:steam .7s ease-out infinite}
+@keyframes shake{25%{rotate:-9deg}75%{rotate:9deg}}
+@keyframes steam{from{translate:0 2px}to{translate:0 -2px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.next li>span svg,.next .steam{animation:none!important}}
 </style>
 </head>
 <body>
@@ -60,7 +93,7 @@ header button{background:none;border-color:var(--l);color:var(--t)}
 </section>
 <section>
 <h2>المهارات القادمة</h2>
-<ul class="next"><li><span title="قريباً" role="img" aria-label="قريباً">?</span><div><h3>بناء هويتك البصرية للذكاء الاصطناعي <bdi>design.md</bdi></h3><p>توثّق ألوانك وخطوطك ومكوناتك ونبرتك في ملف واحد، يقرأه المساعد ويلتزم به.</p></div></li><li><span title="قريباً" role="img" aria-label="قريباً">?</span><div><h3>ريادة الأعمال للمبتدئين <bdi>Entrepreneurship for Beginners</bdi></h3><p>أساسيات ريادة الأعمال، واكتشاف الفرص والمشكلات، والتحقق من الأفكار، وفهم النموذج التجاري.</p></div></li><li><span title="قريباً" role="img" aria-label="قريباً">?</span><div><h3>حارس التصميم <bdi>Design Guard</bdi></h3><p>يمنع الذكاء الاصطناعي من الهلوسة في التصميم: يفهم المستخدم أولاً، ويلتزم بهويتك، ويحذف الحشو.</p></div></li><li><span title="قريباً" role="img" aria-label="قريباً">?</span><div><h3>الامتثال القانوني للتطبيقات <bdi>Legal Compliance</bdi></h3><p>المتطلبات القانونية والتنظيمية في سوريا والاتحاد الأوروبي عند تصميم التطبيق وتطويره وترخيصه، بحسب طبيعته وسوقه.</p></div></li></ul>
+<ul class="next"><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>بناء هويتك البصرية للذكاء الاصطناعي <bdi>design.md</bdi></h3><p>توثّق ألوانك وخطوطك ومكوناتك ونبرتك في ملف واحد، يقرأه المساعد ويلتزم به.</p></div></li><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>ريادة الأعمال للمبتدئين <bdi>Entrepreneurship for Beginners</bdi></h3><p>أساسيات ريادة الأعمال، واكتشاف الفرص والمشكلات، والتحقق من الأفكار، وفهم النموذج التجاري.</p></div></li><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>حارس التصميم <bdi>Design Guard</bdi></h3><p>يمنع الذكاء الاصطناعي من الهلوسة في التصميم: يفهم المستخدم أولاً، ويلتزم بهويتك، ويحذف الحشو.</p></div></li><li><span tabindex="0" title="قريباً" role="img" aria-label="قريباً"><b>?</b><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M9 6c-1-1 1-2 0-3.5M15 6c-1-1 1-2 0-3.5"/><path d="M5 11h14v6a3 3 0 01-3 3H8a3 3 0 01-3-3zM3 11h18M3 14h2M19 14h2"/></svg></span><div><h3>الامتثال القانوني للتطبيقات <bdi>Legal Compliance</bdi></h3><p>المتطلبات القانونية والتنظيمية في سوريا والاتحاد الأوروبي عند تصميم التطبيق وتطويره وترخيصه، بحسب طبيعته وسوقه.</p></div></li></ul>
 </section>
 </main>
 <script>
@@ -75,7 +108,7 @@ function paint(){
  const all=Object.keys(texts),n=all.filter(k=>got.has(k)).length;
  document.querySelectorAll('[data-k]').forEach(i=>i.classList.toggle('on',got.has(i.dataset.k)));
  document.querySelectorAll('.now li').forEach(li=>li.classList.toggle('got',got.has(li.dataset.slug)));
- document.getElementById('count').textContent=n===all.length?'جمعت كل المهارات الجاهزة. جرّبها على مشروعك.':n?`في عدّتك ${n} من ${all.length} مهارات جاهزة.`:'عدّتك فاضية. انسخ أول مهارة.';
+ document.getElementById('count').textContent=n===all.length?'جمعت كل المهارات الجاهزة! يلا جرّبها على مشروعك.':n?`في عدّتك ${n} من ${all.length} مهارات جاهزة.`:'عدّتك فاضية، خود أول مهارة!';
 }
 const th=document.getElementById('th'),root=document.documentElement;
 const isDark=()=>(root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';
@@ -100,6 +133,16 @@ document.querySelectorAll('.now li').forEach(li=>{
   };
   li.querySelector('.act').append(b);
  });
+});
+document.querySelectorAll('.now li').forEach((li,i)=>li.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true">${svg(['M12 3a9 9 0 100 18 9 9 0 000-18M15.5 8.5l-2 5-5 2 2-5z','M14.7 6.3a4 4 0 00-5 5L4 17v3h3l5.7-5.7a4 4 0 005-5l-2.5 2.5-3-3z'][i])}</span>`));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.now button');if(!b||b.disabled)return;
+ const r=b.getBoundingClientRect();
+ for(let i=0;i<14;i++){
+  const p=document.createElement('i'),a=i/14*6.28;p.className='pop';
+  p.style.cssText=`left:${r.x+r.width/2}px;top:${r.y+r.height/2}px;background:${['#A8896A','#1E5C3A','#8cc3a4'][i%3]};--x:${Math.cos(a)*60}px;--y:${Math.sin(a)*60}px`;
+  document.body.append(p);setTimeout(()=>p.remove(),700);
+ }
 });
 paint();
 </script>
