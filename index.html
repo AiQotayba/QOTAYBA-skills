@@ -12,8 +12,34 @@
 :root[data-theme=dark]{--bg:#1b1b1a;--s:#242422;--t:#efeee9;--m:#a5a39c;--l:#383835;--b:#efeee9;--bt:#1b1b1a;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--t);font:400 1rem/1.7 Cairo,Tahoma,sans-serif}
-main{max-width:36rem;margin:auto;padding:2rem 1rem}
-h1{font-size:1.4rem}h1::after{content:"";display:block;width:2rem;height:3px;background:#A8896A}
+main{max-width:68rem;margin:auto;padding:clamp(1.25rem,4vw,3rem) 1.1rem 4rem}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.3;letter-spacing:-.04em}h1::after{display:none}
+.hero{position:relative;overflow:hidden;padding:clamp(1.5rem,5vw,3.5rem);border:1px solid var(--l);border-radius:1.5rem;background:var(--s);margin-bottom:3.5rem}
+.hero:before{content:"";position:absolute;inset:auto auto -8rem -5rem;width:19rem;height:19rem;border-radius:50%;background:radial-gradient(circle,rgba(168,137,106,.18),transparent 68%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--l);border-radius:99px;padding:.3rem .8rem;color:var(--m);font-size:.8rem;margin-bottom:1.1rem}
+.eyebrow:before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#A8896A}
+.hero h1{max-width:47rem;margin-bottom:1rem}
+.hero h1 span{color:#A8896A}
+.hero-copy{max-width:43rem;color:var(--m);font-size:clamp(1rem,2vw,1.12rem);line-height:2}
+.hero-actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.primary-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--b);color:var(--bt);padding:.7rem 1.1rem;border-radius:.65rem;font:600 .92rem Cairo,Tahoma,sans-serif}
+.secondary-note{font-size:.82rem;color:var(--m)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:2rem}
+.how article{padding:1rem;border:1px solid var(--l);border-radius:.85rem;background:var(--bg)}
+.how b{display:block;font-size:.92rem;margin-bottom:.3rem}
+.how p{font-size:.8rem;line-height:1.8}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.section-head h2{font-size:1.35rem}
+.section-head p{font-size:.85rem}
+#q{margin:.5rem 0 1rem}
+ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;background:transparent;border:0;border-radius:0}
+li{align-items:flex-start;min-width:0;padding:1.1rem;border:1px solid var(--l);border-radius:.9rem;background:var(--s)}
+li+li{border-top:1px solid var(--l)}
+li div{min-width:0}
+li h2{font-size:1rem;margin-bottom:.2rem}
+li p{line-height:1.8}
+.skills-section{scroll-margin-top:1.5rem}
+@media(max-width:620px){.how{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:.25rem}ul{grid-template-columns:1fr}li{padding:.9rem}}
 input{width:100%;margin:1.25rem 0;font:inherit;color:var(--t);background:var(--s);border:1px solid var(--l);border-radius:.6rem;padding:.5rem .9rem}
 ul{list-style:none;padding:0;background:var(--s);border:1px solid var(--l);border-radius:.75rem}
 li{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem}li+li{border-top:1px solid var(--l)}
@@ -25,10 +51,28 @@ button:hover{background:var(--bg)}
 </head>
 <body>
 <main>
-<h1>مهارات قتيبة</h1>
-<input id="q" type="search" placeholder="ابحث عن مهارة" aria-label="ابحث عن مهارة">
-<ul id="list"></ul>
-<p id="none" hidden>ما في مهارة بهذا الاسم. امسح البحث لتشوف الكل.</p>
+<section class="hero" aria-labelledby="hero-title">
+  <span class="eyebrow">مكتبة مهارات الذكاء الاصطناعي</span>
+  <h1 id="hero-title">خلّي مساعدك الذكي يشتغل <span>بطريقة أوضح وأفضل.</span></h1>
+  <p class="hero-copy">المهارات (AI Skills) هي تعليمات وأدلة عمل منظّمة، تعلّم مساعد الذكاء الاصطناعي كيف يتعامل مع مهمة محددة؛ من فهم الفكرة واتخاذ القرار، إلى تخطيط بنية تطبيق وبرمجته. بدل ما تبدأ بشرح طريقة العمل من الصفر كل مرة، بتعطيه المهارة المناسبة ليعمل وفق منهج واضح.</p>
+  <div class="hero-actions">
+    <a class="primary-link" href="#skills">استكشف المهارات</a>
+    <span class="secondary-note">اختر المهارة، اقرأ دورها، وانسخها لاستخدامها مع مساعدك.</span>
+  </div>
+  <div class="how" aria-label="كيف تعمل المهارات">
+    <article><b>١. اختر المهمة</b><p>حدد نوع المساعدة التي تحتاجها، مثل تطوير فكرة أو بناء تطبيق.</p></article>
+    <article><b>٢. استخدم المهارة</b><p>زوّد مساعدك بتعليمات المهارة ليعرف الدور والمنهج المطلوب.</p></article>
+    <article><b>٣. ابدأ العمل</b><p>ناقش احتياجك معه، ودعه يطبّق الإرشادات ضمن سياق مهمتك.</p></article>
+  </div>
+</section>
+<section class="skills-section" id="skills" aria-labelledby="skills-title">
+  <div class="section-head">
+    <div><h2 id="skills-title">المهارات المتاحة</h2><p>مجموعة مهارات عملية قابلة للاستخدام وإعادة الاستخدام.</p></div>
+  </div>
+  <input id="q" type="search" placeholder="ابحث عن مهارة..." aria-label="ابحث عن مهارة">
+  <ul id="list"></ul>
+  <p id="none" hidden>ما في مهارة بهذا الاسم. امسح البحث لتشوف الكل.</p>
+</section>
 </main>
 <script>
 const base='https://raw.githubusercontent.com/AiQotayba/QOTAYBA-skills/main/skills/';
