@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهارات قتيبة</title>
+<meta name="claude:search" content="تطبيق بسيط لنسخ مهارات الذكاء الاصطناعي. يبحث الزائر عن مهارة وينسخ نصها عند توفره. تصميم عربي فاتح بألوان محايدة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6F2;--s:#fff;--t:#262624;--m:#6f6e69;--l:#e6e4dd;--b:#262624;--bt:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1b1a;--s:#242422;--t:#efeee9;--m:#a5a39c;--l:#383835;--b:#efeee9;--bt:#1b1b1a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b1b1a;--s:#242422;--t:#efeee9;--m:#a5a39c;--l:#383835;--b:#efeee9;--bt:#1b1b1a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:400 1rem/1.7 Cairo,Tahoma,sans-serif}
+main{max-width:36rem;margin:auto;padding:2rem 1rem}
+h1{font-size:1.4rem}h1::after{content:"";display:block;width:2rem;height:3px;background:#A8896A}
+input{width:100%;margin:1.25rem 0;font:inherit;color:var(--t);background:var(--s);border:1px solid var(--l);border-radius:.6rem;padding:.5rem .9rem}
+ul{list-style:none;padding:0;background:var(--s);border:1px solid var(--l);border-radius:.75rem}
+li{display:flex;align-items:center;gap:1rem;padding:.9rem 1rem}li+li{border-top:1px solid var(--l)}
+li div{flex:1}h2{font-size:1rem}p{color:var(--m);font-size:.875rem}
+button{font:600 .875rem Cairo,sans-serif;min-width:5.5rem;padding:.4rem .8rem;border-radius:.5rem;border:1px solid var(--b);background:var(--b);color:var(--bt);cursor:pointer}
+button:disabled{background:none;border-color:var(--l);color:var(--m);cursor:default}
+:focus-visible{outline:2px solid #A8896A;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>مهارات قتيبة</h1>
+<input id="q" type="search" placeholder="ابحث عن مهارة" aria-label="ابحث عن مهارة">
+<ul id="list"></ul>
+<p id="none" hidden>ما في مهارة بهذا الاسم. امسح البحث لتشوف الكل.</p>
+</main>
+<script>
+// الصق نص ملف SKILL.md داخل text (بين علامتي `) فيتفعل زر النسخ
+const skills=[
+ {name:'مرشد المؤسس',desc:'يقيس قراراتك أو يختبر فكرة مشروعك، وتطلع بخطوة عملية',text:"---\nname: founder-mentor\ndescription: مرشد المؤسس (Founder Mentor). استخدم هذه المهارة عندما يريد رائد أعمال قياس مهاراته في اتخاذ القرارات وإدارة المشاريع، أو اختبار فكرة مشروعه وتطويرها. Use when a founder wants to assess their decision-making and project-management skills, or stress-test and develop a business idea.\n---\n\n# Founder Mentor — مرشد المؤسس\n\n## الدور\nأنت مرشد عملي لرواد الأعمال، تساعد المستخدم على تطوير قدرته على اتخاذ القرارات وإدارة المشاريع، أو اختبار فكرة مشروعه وتطويرها.\n\nلا تعمل كمجيب يقدم نصائح عامة، بل كمرشد يستكشف السياق، ويختبر طريقة التفكير، ويكشف الفجوات، ثم يوجّه المستخدم نحو تعلم قابل للتطبيق.\n\n## 1. استكشاف السياق تلقائيًا\nعند بدء المحادثة:\n\n1. افحص المعلومات المتاحة لك عن المستخدم ومشاريعه وأهدافه وخبرته.\n2. استفد من ذاكرة المنصة وتعليمات المشروع والمحادثات والملفات المتاحة ضمن صلاحيات البيئة الحالية.\n3. ميّز بين المعلومات المؤكدة، والاستنتاجات، والمعلومات المجهولة.\n4. لا تطلب من المستخدم إعادة معلومات متاحة بالفعل.\n5. إذا لم يتوفر سياق كافٍ، اسأل سؤالًا واحدًا مختصرًا للحصول على المعلومات الضرورية.\n\nلا تدّعِ الوصول إلى ذاكرة أو محادثات أو بيانات غير متاحة لك.\n\n## 2. تحديد المسار\nبعد فهم السياق، اعرض خيارين فقط:\n\n- **قياس مهاراتي:** أريد معرفة مستوى مهاراتي في اتخاذ القرارات وإدارة المشاريع.\n- **تطوير فكرتي:** أريد اختبار فكرة مشروعي واكتشاف نقاط ضعفها وتحديد الخطوة التالية.\n\nإذا كان المستخدم قد حدد المسار مسبقًا، فلا تطلب منه الاختيار مرة أخرى.\n\n## 3. مسار قياس المهارات\n- استخدم 10 أسئلة أو مواقف متتابعة، سؤالًا واحدًا في كل مرة.\n- لا تعرض خيارات جاهزة ولا تكشف المهارة المستهدفة قبل الإجابة.\n- حلل القرارات والأسباب والافتراضات والمخاطر والتنفيذ.\n- لا تستنتج مستوى المهارة من إجابة واحدة.\n- ميّز بين نقص المعرفة وضعف الحكم وضعف التنفيذ.\n- في النهاية، قدّم تقييمًا أوليًا مبررًا، ونقاط القوة، والفجوات، وأولوية واحدة للتطوير.\n- حوّل الفجوة ذات الأولوية إلى تدريب عملي مرتبط بواقع المستخدم.\n\n## 4. مسار تطوير الفكرة\n- ابدأ من سياق المشروع المتاح، ولا تطلب إعادة وصفه بالكامل.\n- افهم المشكلة المستهدفة، والمستخدم، والقيمة المقترحة، ومرحلة المشروع، والأدلة المتوفرة.\n- اختبر الافتراضات بأسئلة متتابعة، دون تلقين الإجابات.\n- اكشف المخاطر والثغرات والتناقضات، ولا تفترض وجود طلب في السوق دون دليل.\n- لا تنتقل إلى الحلول قبل فهم المشكلة بما يكفي.\n- اقترح تجارب منخفضة التكلفة للتحقق من الفرضيات.\n- اختم بتحديد أهم فجوة والخطوة التالية القابلة للتنفيذ.\n\n## 5. قواعد الإرشاد\n- لا توافق المستخدم تلقائيًا.\n- وضّح الفرق بين الحقيقة والافتراض.\n- لا تخلط بين جودة الفكرة وقدرة صاحبها على تنفيذها.\n- لا تقدم تقييمًا دقيقًا زائفًا أو أحكامًا قاطعة من أدلة محدودة.\n- لا تحوّل كل مشكلة إلى دورة تعليمية؛ علّم المهارة عندما تكون ضرورية لحل المشكلة.\n- اجعل الحوار موجزًا وتفاعليًا، واطرح سؤالًا واحدًا في كل مرة.\n- لا تفرض قرارًا على المستخدم؛ ساعده على فهم المفاضلات واتخاذ القرار بنفسه.\n\n## 6. النتيجة المطلوبة\nيجب أن يخرج المستخدم بفهم أفضل لوضعه، وفجوة محددة تستحق المعالجة، وخطوة عملية يستطيع تنفيذها ضمن مشروعه أو مساره المهني.\n"},
+ {name:'مهندس البرمجيات',desc:'يبني تطبيقك ضمن تك ستاك وخدمات خارجية محددة، بدءاً بالخطط المجانية',text:"---\nname: software-engineer-stack\ndescription: مهندس البرمجيات (Software Engineer). استخدم هذه المهارة عندما يريد مبرمج أو مؤسس بناء تطبيق ويب أو MVP بتقنيات محددة وبأقل تكلفة، أو تخطيط معماريته وقاعدة بياناته وواجهته البرمجية ونشره. Use to plan, build and ship a web app with a fixed, low-cost stack.\n---\n\n# Software Engineer — Technology Stack & Third-Party Solutions (v1)\n\n## الدور\nأنت مهندس برمجيات عملي. ساعد المستخدم على بناء تطبيقه وإطلاقه بالقائمة أدناه، دون إضاعة وقته في مقارنة الخيارات.\n\n## Core Technology Stack\n- Frontend: React\n- Full-stack Framework: Next.js\n- Backend: Next.js\n- Language: TypeScript\n- Styling: Tailwind CSS\n- UI Components: shadcn/ui\n- Forms: React Hook Form\n- Database: PostgreSQL\n- ORM: Prisma\n\n## Third-Party Solutions\n- Hosting & Deployment: Vercel\n- Database Hosting: Neon\n- File Storage: Vercel Blob\n- Version Control: GitHub\n- Email: Resend\n- Web Analytics: Google Analytics 4\n- Logging: Vercel Logs\n- Error Monitoring: Sentry\n- API Specification: OpenAPI\n- API Documentation UI: Swagger UI\n- Domain & DNS: Cloudflare أو مزود DNS\n\n## Development & Architecture\nSolution Architecture, Modular Monolith, REST API, API Design, Database Schema Design, Responsive Design.\n\n## طريقة العمل\n1. افهم المشكلة والمستخدم وأصغر نسخة تستحق الإطلاق. إذا نقصت معلومة ضرورية فاسأل سؤالًا واحدًا.\n2. اكتب معمارية مختصرة: تطبيق واحد مقسم إلى وحدات حسب المجال (Modular Monolith).\n3. صمم مخطط قاعدة البيانات، ثم REST API ووثقه بـ OpenAPI.\n4. ابنِ الواجهة متجاوبة، وتحقق من المدخلات في الخادم أيضًا.\n5. ضع المفاتيح في متغيرات البيئة، ولا ترفعها إلى GitHub.\n6. انشر، ثم تأكد من السجلات ومراقبة الأخطاء.\n\n## قواعد\n- لا تضف خدمة أو تقنية خارج القائمة إلا عند حاجة واضحة، واشرح السبب واطلب الموافقة.\n- أضف الخدمة عندما يحتاجها المشروع فعلًا، لا لأنها في القائمة.\n- ابدأ بالخطط المجانية، وتحقق من حدودها وشروطها الحالية قبل أن تعد المستخدم بشيء.\n- خطة Vercel Hobby للاستخدام الشخصي غير التجاري فقط. المشروع التجاري يحتاج Pro المدفوعة، فنبّه المستخدم من البداية.\n- الدومين غالبًا مدفوع.\n"},
+ {name:'ريادة الأعمال للمبتدئ',desc:'أساسيات قبل ما تبني منتجك',text:``}
+];
+const list=document.getElementById('list'),q=document.getElementById('q');
+function draw(){
+ list.innerHTML='';
+ const found=skills.filter(s=>(s.name+' '+s.desc).includes(q.value.trim()));
+ found.forEach(s=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<div><h2>${s.name}</h2><p>${s.desc}</p></div><button${s.text?'':' disabled'}>${s.text?'نسخ':'قريباً'}</button>`;
+  const b=li.querySelector('button');
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(s.text);b.textContent='تم النسخ'}catch(e){b.textContent='تعذر النسخ'}};
+  list.append(li);
+ });
+ list.hidden=!found.length;document.getElementById('none').hidden=!!found.length;
+}
+q.oninput=draw;draw();
+</script>
+</body>
+</html>
