@@ -68,6 +68,9 @@
             --g: #1E5C3A;
             --au: #A8896A;
             --lt: #E8F2EC;
+            --snow: #9DB8CC;
+            --pile: #DFEBF5;
+            --pile-edge: #9DB8CC;
             color-scheme: light
         }
 
@@ -80,6 +83,9 @@
                 --l: #2e3531;
                 --g: #8cc3a4;
                 --lt: #1d2c23;
+                --snow: #ffffffcc;
+                --pile: #EAF2F8;
+                --pile-edge: #ffffff;
                 color-scheme: dark
             }
         }
@@ -92,6 +98,9 @@
             --l: #2e3531;
             --g: #8cc3a4;
             --lt: #1d2c23;
+                --snow: #ffffffcc;
+                --pile: #EAF2F8;
+                --pile-edge: #ffffff;
             color-scheme: dark
         }
     </style>
@@ -109,6 +118,8 @@
     --color-gold: var(--au);
     --color-tint: var(--lt);
     --font-sans: Cairo, Tahoma, sans-serif;
+    --animate-float: float 3s ease-in-out infinite;
+    @keyframes float { 50% { translate: 0 -7px } }
     --animate-pop: pop .7s ease-out forwards;
     --animate-shake: shake .35s linear infinite;
     --animate-steam: steam .7s ease-out infinite;
@@ -601,8 +612,8 @@ ${skillList(skills)}
                 <button type="button" onClick={toggle} title={label} aria-label={label}
                     className="grid size-11 cursor-pointer place-items-center rounded-[.6rem] border border-line text-ink transition-transform active:scale-[.92] motion-reduce:transition-none">
                     <Icon d={dark
-                        ? 'M12 8a4 4 0 100 8 4 4 0 000-8M12 2v2M12 20v2M2 12h2M20 12h2'
-                        : 'M20 14A8 8 0 1110 4a7 7 0 0010 10'} />
+                        ? 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4'
+                        : 'M12 3a6 6 0 009 9 9 9 0 11-9-9z'} />
                 </button>
             );
         }
@@ -653,11 +664,18 @@ ${skillList(skills)}
 
             return (
                 <>
+                    <span className="relative">
                     <button type="button" disabled={disabled} onClick={handleClick}
                         title={label} aria-label={`${label}: ${skillName}`}
                         className={`grid size-11 place-items-center rounded-[.9rem] border-2 transition-transform motion-reduce:transition-none ${style}`}>
                         <Icon d={ok ? 'M5 13l4 4L19 7' : icon} />
                     </button>
+                        {ok && (
+                            <span aria-hidden="true" className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-lg bg-ink px-2 py-0.5 text-[.75rem] font-bold whitespace-nowrap text-bg">
+                                تم النسخ ✓
+                            </span>
+                        )}
+                    </span>
                     {burst && <Burst key={burst.id} x={burst.x} y={burst.y} />}
                 </>
             );
@@ -677,7 +695,7 @@ ${skillList(skills)}
         function SkillCard({ skill, collected, picked, onToggle, onCopied, onError }) {
             const shared = { skillName: skill.name, onCopied, onError };
             return (
-                <li className={`${CARD} ${collected
+                <li data-snow className={`${CARD} ${collected
                     ? 'border-gold bg-tint shadow-[0_4px_0_var(--au)]'
                     : 'border-line bg-surface shadow-[0_4px_0_var(--l)]'}`}>
                     <span aria-hidden="true" className="col-start-1 row-start-1 grid size-11 place-items-center rounded-2xl bg-tint text-brand">
@@ -690,10 +708,10 @@ ${skillList(skills)}
                     )}
                     <div className="col-span-full mt-auto flex items-center gap-2 border-t border-line pt-3">
                         <button type="button" disabled={!skill.text} onClick={() => onToggle(skill.slug)}
-                            aria-pressed={picked} aria-label={`${picked ? 'إزالة من التشكيلة' : 'أضف للتشكيلة'}: ${skill.name}`}
+                            aria-pressed={picked} aria-label={`${picked ? 'إزالة من السلة' : 'أضف إلى السلة'}: ${skill.name}`}
                             className={`flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[.9rem] border-2 px-2 text-[.85rem] font-bold disabled:cursor-not-allowed disabled:border-line disabled:text-muted ${picked ? 'border-brand bg-tint text-brand' : 'border-line text-ink'}`}>
                             <Icon size={18} d={picked ? 'M5 13l4 4L19 7' : 'M12 5v14M5 12h14'} />
-                            {picked ? 'في التشكيلة' : 'أضف للتشكيلة'}
+                            {picked ? 'في السلة' : 'أضف إلى السلة'}
                         </button>
                         <CopyButton {...shared} variant="primary" label="نسخ محتوى المهارة"
                             icon="M9 9h11v11H9zM5 15H4V4h11v1" value={skill.text}
@@ -709,7 +727,7 @@ ${skillList(skills)}
 
         function UpcomingCard({ skill }) {
             return (
-                <li className={`${CARD} border-dashed border-line bg-surface`}>
+                <li data-snow className={`${CARD} border-dashed border-line bg-surface`}>
                     <span tabIndex={0} title="قريباً" role="img" aria-label="قريباً"
                         className="group col-start-1 row-start-1 grid size-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-dashed border-gold text-[1.2rem] font-bold text-gold">
                         <b className="group-hover:hidden group-focus:hidden">?</b>
@@ -726,26 +744,208 @@ ${skillList(skills)}
             );
         }
 
-        function ProgressKit({ got }) {
-            const ready = CURRENT.filter((s) => s.text);
-            const n = ready.filter((s) => got.has(s.slug)).length;
-            const message = n === ready.length
-                ? 'جمعت كل المهارات الجاهزة! يلا جرّبها على مشروعك.'
-                : n ? `في عدّتك ${n} من ${ready.length} مهارات جاهزة.` : 'عدّتك فاضية، خود أول مهارة!';
+        const HERO_ICONS = [
+            'M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0012 2z', // فكرة
+            'M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5', // طبقات المهارات
+            'M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 00-2.9-.1zM12 15l-3-3a22 22 0 012-4A12.9 12.9 0 0122 2c0 2.7-.8 7.5-6 11a22 22 0 01-4 2zM9 12H4s.5-3 2-4c1.7-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.7 0-5 0-5', // صاروخ
+        ];
+
+        function Intro() {
+            const [index, setIndex] = useState(0);
+            const startX = useRef(null);
+            const [paused, setPaused] = useState(false);
+
+            useEffect(() => {
+                if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const timer = setTimeout(() => setIndex((i) => (i + 1) % 3), 6000);
+                return () => clearTimeout(timer);
+            }, [index, paused]);
+            const slides = [
+                {
+                    title: 'خلّي مساعدك يفهم شغلك',
+                    text: 'المهارة ملف تعليمات جاهز، بيعلّم الذكاء الاصطناعي كيف يساعدك بمهمة محددة بدل ما تشرحله من الصفر كل مرة.',
+                },
+                {
+                    title: 'جاهزة تساعدك اليوم',
+                    items: [
+                        ['عندك فكرة؟', '«مرشد المؤسس» بيختبرها معك وبيكشف ثغراتها.'],
+                        ['بدك تبنيها؟', '«مهندس المنتجات» بيحوّلها لخطة تقنية قابلة للتنفيذ.'],
+                    ],
+                },
+                {
+                    title: 'وعم نشتغل على المزيد',
+                    items: [
+                        ['حارس التصميم', 'ليبقى تصميمك على هويتك، بلا حشو.'],
+                        ['تمويل المشاريع', 'لتعرف مين ممكن يموّل فكرتك وكيف توصله.'],
+                        ['الامتثال القانوني', 'لتعرف المطلوب قانونياً قبل ما تطلق تطبيقك.'],
+                    ],
+                },
+            ];
+
+            const tilt = (e) => {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const r = e.currentTarget.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+                e.currentTarget.style.transform = `perspective(300px) rotateX(${-y * 40}deg) rotateY(${x * 40}deg) scale(1.12)`;
+            };
+            const untilt = (e) => { e.currentTarget.style.transform = ''; };
+            const go = (i) => setIndex((i + slides.length) % slides.length);
+            const onTouchEnd = (e) => {
+                const dx = e.changedTouches[0].clientX - startX.current;
+                if (Math.abs(dx) > 40) go(index + (dx > 0 ? 1 : -1));
+            };
+
+            const arrow = 'grid size-11 cursor-pointer place-items-center rounded-full text-brand hover:bg-tint';
 
             return (
-                <>
-                    <div className="mt-6 flex gap-[.35rem]" aria-hidden="true">
-                        {CURRENT.map((s) => (
-                            <i key={s.slug} className={`h-[.8rem] flex-1 rounded-2xl transition-colors duration-300 ${got.has(s.slug) ? 'bg-gold' : 'bg-line'}`} />
-                        ))}
-                        {UPCOMING.map((s) => (
-                            <i key={s.en} className="h-[.8rem] flex-1 rounded-2xl border border-dashed border-gold" />
+                <section data-snow aria-roledescription="carousel" aria-label="عن المهارات"
+                    onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
+                    onPointerLeave={() => setPaused(false)}
+                    onFocus={(e) => e.target.matches(':focus-visible') && setPaused(true)}
+                    onBlur={() => setPaused(false)}
+                    onTouchStart={(e) => { startX.current = e.touches[0].clientX; }} onTouchEnd={onTouchEnd}
+                    className="mt-6 rounded-[1.25rem] border-2 border-line bg-surface px-4 pt-5 pb-2 shadow-[0_4px_0_var(--l)] sm:px-6">
+                    <div className="grid" aria-live={paused ? 'polite' : 'off'}>
+                        {slides.map((slide, i) => (
+                            <div key={i} className={`col-start-1 row-start-1 flex items-center gap-3 sm:gap-6 ${i === index ? '' : 'invisible'}`}>
+                                <span aria-hidden="true" onPointerMove={tilt} onPointerLeave={untilt}
+                                    className={`grid size-16 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[#3f8f66] to-[#174a2f] text-white shadow-[inset_0_2px_0_#ffffff55,0_6px_0_#0f3320,0_12px_18px_#0004] transition-transform duration-200 motion-reduce:transition-none sm:size-24 sm:rounded-3xl ${i === index ? 'animate-float motion-reduce:animate-none' : ''}`}>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-1/2 drop-shadow-[0_2px_1px_#0006]">
+                                        <path d={HERO_ICONS[i]} />
+                                    </svg>
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                    <h2 className="mb-1.5 text-base font-bold text-brand">{slide.title}</h2>
+                                    {slide.text && <p className="text-[.9rem] text-muted">{slide.text}</p>}
+                                    {slide.items && (
+                                        <ul className="space-y-1.5 text-[.85rem] text-muted">
+                                            {slide.items.map(([head, body]) => (
+                                                <li key={head}><b className="text-ink">{head}</b> {body}</li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+                            </div>
                         ))}
                     </div>
-                    <p className="text-[.9rem] text-muted">{message}</p>
-                </>
+                    <div className="mt-2 flex items-center justify-between">
+                        <button type="button" onClick={() => go(index - 1)} aria-label="السابق" className={arrow}>
+                            <Icon d="M9 5l7 7-7 7" />
+                        </button>
+                        <div className="flex">
+                            {slides.map((slide, i) => (
+                                <button key={i} type="button" onClick={() => go(i)} aria-label={slide.title} aria-current={i === index}
+                                    className="grid h-11 w-8 cursor-pointer place-items-center">
+                                    <span className={`h-2 rounded-full transition-all motion-reduce:transition-none ${i === index ? 'w-5 bg-gold' : 'w-2 bg-line'}`} />
+                                </button>
+                            ))}
+                        </div>
+                        <button type="button" onClick={() => go(index + 1)} aria-label="التالي" className={arrow}>
+                            <Icon d="M15 5l-7 7 7 7" />
+                        </button>
+                    </div>
+                </section>
             );
+        }
+
+        /* ثلج يتساقط ويتراكم فوق الكروت (أي عنصر عليه data-snow) */
+        function Snow() {
+            const ref = useRef(null);
+
+            useEffect(() => {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const canvas = ref.current, ctx = canvas.getContext('2d');
+                const BIN = 4, MAX = 14, RADIUS = 20;
+                const piles = new WeakMap();
+                let width = 0, height = 0, frame, last = performance.now();
+
+                const resize = () => {
+                    const dpr = window.devicePixelRatio || 1;
+                    width = innerWidth; height = innerHeight;
+                    canvas.width = width * dpr; canvas.height = height * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                };
+                const spawn = (y) => ({ x: Math.random() * width, y, r: 1.5 + Math.random() * 2, v: 30 + Math.random() * 45, phase: Math.random() * 6.28 });
+
+                resize();
+                addEventListener('resize', resize);
+                const flakes = Array.from({ length: Math.min(160, Math.round(width / 7)) }, () => spawn(Math.random() * height));
+
+                // انحناء زاوية الكارد، حتى يجلس الثلج على الحافة لا في الهواء
+                const corner = (x, w) => {
+                    const d = Math.min(x, w - x);
+                    return d >= RADIUS ? 0 : RADIUS - Math.sqrt(Math.max(0, RADIUS ** 2 - (RADIUS - d) ** 2));
+                };
+
+                const draw = (now) => {
+                    const dt = Math.min((now - last) / 1000, .05);
+                    last = now;
+                    const css = getComputedStyle(document.documentElement);
+                    const color = css.getPropertyValue('--snow'), pileColor = css.getPropertyValue('--pile'), edge = css.getPropertyValue('--pile-edge');
+                    const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
+
+                    const surfaces = [...document.querySelectorAll('[data-snow]')].map((el) => {
+                        const rect = el.getBoundingClientRect();
+                        let pile = piles.get(el);
+                        const bins = Math.ceil(rect.width / BIN);
+                        if (!pile || pile.length !== bins) { pile = new Float32Array(bins); piles.set(el, pile); }
+                        return { rect, pile };
+                    });
+
+                    ctx.clearRect(0, 0, width, height);
+                    ctx.fillStyle = color;
+                    for (const f of flakes) {
+                        const before = f.y;
+                        f.y += f.v * dt;
+                        f.x += Math.sin(now / 900 + f.phase) * 12 * dt;
+
+                        const hit = surfaces.find(({ rect, pile }) => {
+                            const x = f.x - rect.left;
+                            if (x < 3 || x > rect.width - 3) return false;
+                            const i = Math.floor(x / BIN);
+                            const top = rect.top + corner(x, rect.width) - pile[i];
+                            return before <= top && f.y >= top && top > headerBottom;
+                        });
+
+                        if (hit) {
+                            const i = Math.floor((f.x - hit.rect.left) / BIN);
+                            for (let k = -3; k <= 3; k++) {
+                                const n = i + k;
+                                if (n >= 0 && n < hit.pile.length) hit.pile[n] = Math.min(MAX, hit.pile[n] + f.r * .3 * (1 - Math.abs(k) / 4));
+                            }
+                        }
+                        if (hit || f.y > height) Object.assign(f, spawn(-8));
+
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r, 0, 6.29);
+                        ctx.fill();
+                    }
+
+                    ctx.fillStyle = pileColor;
+                    ctx.strokeStyle = edge;
+                    ctx.lineWidth = 1;
+                    for (const { rect, pile } of surfaces) {
+                        if (rect.top <= headerBottom || rect.top > height + MAX) continue;
+                        const points = [];
+                        for (let i = 0; i < pile.length; i++) {
+                            const x = Math.min(rect.width, i * BIN + BIN / 2);
+                            const smooth = ((pile[i - 1] ?? 0) + 2 * pile[i] + (pile[i + 1] ?? 0)) / 4;
+                            points.push([rect.left + x, rect.top + corner(x, rect.width) + 1, smooth]);
+                        }
+                        ctx.beginPath();
+                        points.forEach(([x, base, h]) => ctx.lineTo(x, base - h));
+                        ctx.stroke();
+                        for (let i = points.length - 1; i >= 0; i--) ctx.lineTo(points[i][0], points[i][1] + Math.min(2, points[i][2]));
+                        ctx.fill();
+                    }
+                    frame = requestAnimationFrame(draw);
+                };
+
+                frame = requestAnimationFrame(draw);
+                return () => { cancelAnimationFrame(frame); removeEventListener('resize', resize); };
+            }, []);
+
+            return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 h-full w-full motion-reduce:hidden" />;
         }
 
         const CART = 'M6 8h12l1 12H5zM9 8V6a3 3 0 016 0v2';
@@ -753,10 +953,11 @@ ${skillList(skills)}
         function SetDialog({ open, skills, onClose, onRemove, onClear, onCopied }) {
             const ref = useRef(null);
             const [note, setNote] = useState('');
+            const [done, setDone] = useState(false);
 
             useEffect(() => {
                 const dialog = ref.current;
-                if (open && !dialog.open) { setNote(''); dialog.showModal(); }
+                if (open && !dialog.open) { setNote(''); setDone(false); dialog.showModal(); }
                 if (!open && dialog.open) dialog.close();
             }, [open]);
 
@@ -764,6 +965,8 @@ ${skillList(skills)}
                 try {
                     await navigator.clipboard.writeText(usePrompt(skills));
                     setNote('نُسخ البرومبت. الصقه في أول المحادثة أو في تعليمات المشروع.');
+                    setDone(true);
+                    setTimeout(() => setDone(false), 1600);
                     onCopied(skills.map((s) => s.slug));
                 } catch {
                     setNote('تعذر النسخ. جرّب من متصفح آخر.');
@@ -776,7 +979,7 @@ ${skillList(skills)}
                     className="m-auto max-h-[85dvh] w-[min(100%,28rem)] max-w-full overflow-y-auto rounded-3xl border-2 border-line bg-surface p-0 text-ink backdrop:bg-black/50 max-sm:mb-0 max-sm:rounded-b-none">
                     <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
                         <div className="flex items-center justify-between gap-3">
-                            <h2 id="set-title" className="text-base font-bold">تشكيلتك ({skills.length})</h2>
+                            <h2 id="set-title" className="text-base font-bold">سلتك ({skills.length})</h2>
                             <button type="button" onClick={onClose} aria-label="إغلاق"
                                 className="grid size-11 cursor-pointer place-items-center rounded-[.6rem] border border-line">
                                 <Icon d="M6 6l12 12M18 6L6 18" />
@@ -785,7 +988,7 @@ ${skillList(skills)}
 
                         {skills.length === 0 ? (
                             <p className="py-8 text-center text-[.9rem] text-muted">
-                                التشكيلة فارغة. اضغط «أضف للتشكيلة» على المهارات التي تريد استخدامها معاً.
+                                السلة فارغة. اضغط «أضف إلى السلة» على المهارات التي تريد استخدامها معاً.
                             </p>
                         ) : (
                             <>
@@ -804,13 +1007,13 @@ ${skillList(skills)}
 
                                 <button type="button" onClick={copy}
                                     className="min-h-12 w-full cursor-pointer rounded-[.9rem] border-2 border-brand bg-brand px-3 font-bold text-surface">
-                                    انسخ البرومبت
+                                    {done ? 'تم النسخ ✓' : 'انسخ البرومبت'}
                                 </button>
 
                                 <p role="status" className="mt-2 min-h-6 text-[.85rem] text-brand">{note}</p>
 
                                 <button type="button" onClick={onClear} className="mt-2 min-h-11 cursor-pointer text-[.85rem] text-muted underline">
-                                    تفريغ التشكيلة
+                                    تفريغ السلة
                                 </button>
                             </>
                         )}
@@ -828,6 +1031,14 @@ ${skillList(skills)}
             const [status, setStatus] = useState('');
             const [picked, setPicked] = useState(readPicked);
             const [open, setOpen] = useState(false);
+            const [snow, setSnow] = useState(() => {
+                const saved = storage.get('snow');
+                return saved ? saved === 'on' : [11, 0, 1].includes(new Date().getMonth());
+            });
+            const toggleSnow = () => {
+                storage.set('snow', snow ? 'off' : 'on');
+                setSnow(!snow);
+            };
 
             useEffect(() => { storage.set('picked', JSON.stringify(picked)); }, [picked]);
 
@@ -850,7 +1061,7 @@ ${skillList(skills)}
                         <h1 className="text-xl font-bold"><bdi>SKILLs QOTAYBA</bdi></h1>
                         <div className="flex gap-2">
                             <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog"
-                                aria-label={`تشكيلتك: ${picked.length} من المهارات`} title="تشكيلتك"
+                                aria-label={`سلتك: ${picked.length} من المهارات`} title="سلتك"
                                 className="relative grid size-11 cursor-pointer place-items-center rounded-[.6rem] border border-line text-ink">
                                 <Icon d={CART} />
                                 {picked.length > 0 && (
@@ -859,11 +1070,17 @@ ${skillList(skills)}
                                     </span>
                                 )}
                             </button>
+                            <button type="button" onClick={toggleSnow} aria-pressed={snow}
+                                aria-label="تأثير الثلج" title="تأثير الثلج"
+                                className={`grid size-11 cursor-pointer place-items-center rounded-[.6rem] border motion-reduce:hidden ${snow ? 'border-brand bg-tint text-brand' : 'border-line text-ink'}`}>
+                                <Icon d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4" />
+                            </button>
                             <ThemeButton />
                         </div>
                     </header>
 
-                    <ProgressKit got={got} />
+                    <Intro />
+                    {snow && <Snow />}
 
                     <section aria-labelledby="current">
                         <Heading><span id="current">المهارات الحالية</span></Heading>
