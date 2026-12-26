@@ -98,9 +98,9 @@
             --l: #2e3531;
             --g: #8cc3a4;
             --lt: #1d2c23;
-                --snow: #ffffffcc;
-                --pile: #EAF2F8;
-                --pile-edge: #ffffff;
+            --snow: #ffffffcc;
+            --pile: #EAF2F8;
+            --pile-edge: #ffffff;
             color-scheme: dark
         }
     </style>
@@ -154,7 +154,7 @@
         const { useState, useEffect, useRef } = React;
 
         /* ===== البيانات ===== */
-        const BASE = 'https://raw.githubusercontent.com/AiQotayba/QOTAYBA-skills/main/skills/';
+        const BASE = 'https://skills.aiqotayba.com/skills/';
 
         const FOUNDER_MENTOR = `---
 name: founder-mentor
@@ -665,11 +665,11 @@ ${skillList(skills)}
             return (
                 <>
                     <span className="relative">
-                    <button type="button" disabled={disabled} onClick={handleClick}
-                        title={label} aria-label={`${label}: ${skillName}`}
-                        className={`grid size-11 place-items-center rounded-[.9rem] border-2 transition-transform motion-reduce:transition-none ${style}`}>
-                        <Icon d={ok ? 'M5 13l4 4L19 7' : icon} />
-                    </button>
+                        <button type="button" disabled={disabled} onClick={handleClick}
+                            title={label} aria-label={`${label}: ${skillName}`}
+                            className={`grid size-11 place-items-center rounded-[.9rem] border-2 transition-transform motion-reduce:transition-none ${style}`}>
+                            <Icon d={ok ? 'M5 13l4 4L19 7' : icon} />
+                        </button>
                         {ok && (
                             <span aria-hidden="true" className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-lg bg-ink px-2 py-0.5 text-[.75rem] font-bold whitespace-nowrap text-bg">
                                 تم النسخ ✓
